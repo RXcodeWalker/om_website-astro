@@ -1,25 +1,26 @@
 ---
 title: French Coach
-outcome: AI speaking practice for IGCSE French, because speaking is what students practise least.
+outcome: 'Live IGCSE speaking coach — record, get feedback, sit Paper 3 mocks.'
 summary: >-
-  French Coach records spoken answers to Paper 3 style role-play and topic-conversation
-  questions, generates structured grammar and vocabulary feedback from the transcript, and
-  tracks mastery across grammar categories over time so each session builds on the last.
-kicker: Web · AI
+  French Coach records spoken answers to Paper 3 style role-play and topic
+  questions, generates structured grammar and vocabulary feedback from the
+  transcript, and tracks mastery so each session builds on the last. Guests get
+  a rule-based Instant check; a free account adds a constrained AI judge.
+kicker: Web · AI · Live
 
 category: ai
-status: in-progress
+status: shipped
 year: 2026
 role: Designer & developer
 
 stack:
   - React
   - Vite
-  - Supabase
+  - FastAPI
   - Gemini
   - Web Speech API
 
-order: 1
+order: 2
 featured: true
 draft: false
 
@@ -27,37 +28,66 @@ thumbnail:
   src: ./media/thumbnail.png
   alt: French Coach app homepage showing the headline "Practise the IGCSE French speaking exam by speaking, not by reading"
 
+metrics:
+  - label: Status
+    value: Live beta
+    note: Public product at french.beyondthebasics.me; speaking still has rough edges
+  - label: Free guides
+    value: '31'
+    note: Paper 3 resources with no account required
+  - label: Mock exam
+    value: '/40'
+    note: Role play + two topics, marked against Cambridge 0520 speaking criteria
+  - label: Guest vs AI
+    value: Split
+    note: Instant check is fixed grammar rules; AI feedback requires a free account
+
 links:
-  - label: Live preview
+  - label: Live product
     href: https://french.beyondthebasics.me
     kind: live
-  - label: GitHub
-    href: https://github.com/RXcodeWalker/french-coach
+  - label: Frontend
+    href: https://github.com/RXcodeWalker/frenchcoach2.0
+    kind: repo
+  - label: Backend
+    href: https://github.com/RXcodeWalker/french-coach-backend
     kind: repo
 
 relatedPost:
-  title: Why I Started Building French Coach
-  url: https://blog.beyondthebasics.me/article/why-i-started-building-french-coach
+  title: I Spent Months Polishing the Wrong Features
+  url: https://blog.beyondthebasics.me/article/i-spent-months-polishing-the-wrong-features
 
 description: >-
-  An AI speaking coach for IGCSE French learners — record spoken answers, get structured
-  feedback, and track grammar mastery over time.
+  Live AI speaking coach for IGCSE French — Paper 3 mocks, a constrained judge,
+  and a rule-based guest path. Built by Om Jhamvar.
 ---
 
 ## Overview
 
 French Coach grew out of a classroom observation: students studying French for years could barely speak it under pressure, because speaking time per class averaged about sixty seconds each. The app puts speaking at the centre — record an answer, get feedback on grammar and vocabulary, and build a session history that actually remembers where you struggle.
 
+This is a live product, not a mockup. Call it **live beta**: the public site works, sign-up works, mocks run. Speech recognition and the memory system are still the rough parts.
+
 ## Why I Built It
 
-Paper 3 is a speaking exam, but classroom time for speaking is tiny. I started this project to give that missing practice a dedicated loop: not a chatbot, and not more reading. The longer account of the motivation is in [Why I Started Building French Coach](https://blog.beyondthebasics.me/article/why-i-started-building-french-coach).
+Paper 3 is a speaking exam, but classroom time for speaking is tiny. I started this project to give that missing practice a dedicated loop: not a chatbot, and not more reading. The origin story is in [Why I Started Building French Coach](https://blog.beyondthebasics.me/article/why-i-started-building-french-coach). What the architecture actually became is in [I Spent Months Polishing the Wrong Features](https://blog.beyondthebasics.me/article/i-spent-months-polishing-the-wrong-features).
 
 ## How it works
 
-The core loop is deliberately narrow. Role-play and topic-conversation scenarios are modelled on the IGCSE Paper 3 structure. Feedback is generated from the transcript rather than from a chat interface. A per-category mastery tracker surfaces the grammar and vocabulary patterns a teacher would notice across months.
+The core loop is deliberately narrow. Role-play and topic-conversation scenarios follow IGCSE Paper 3 structure. Feedback is generated from the transcript rather than from a chat interface. A per-category mastery tracker surfaces the grammar and vocabulary patterns a teacher would notice across months.
 
-## Challenges
+Two marking paths:
 
-Building it has meant working through speech recognition reliability, LLM feedback latency, and the hardest part — making the memory system useful rather than noisy.
+1. **Instant check (no account)** — fixed grammar rules. No LLM, so it cannot freelance a grade.
+2. **AI judge (free account)** — constrained Gemini pass with deterministic guardrails. The model is not allowed to invent a mark scheme.
 
-The public preview is live, and the repository is open. Speaking features are still rough. This is in-progress work, not a finished coach.
+Architecture in production is a React + Vite frontend (`frenchcoach2.0`) and a FastAPI backend (`french-coach-backend`), plus an offline regex coaching engine. The older `french-coach` JavaScript repo is abandoned; do not treat it as the product.
+
+## Known limitations
+
+- Speech recognition is still unreliable in noisy rooms and on some browsers. Chrome is the intended path.
+- Mock marks are practice estimates. They have not been validated against a set of teacher-marked Cambridge transcripts.
+- I am not publishing user counts or retention until those numbers are measured, not guessed.
+- There is no demo video on this page yet. Use the live site.
+
+The public product is at [french.beyondthebasics.me](https://french.beyondthebasics.me).

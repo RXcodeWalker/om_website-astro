@@ -8,10 +8,11 @@ export const achievementSchema = z.object({
   domain: z.enum([
     'academics',
     'programmes',
+    'building',
     'music',
     'sport',
     'leadership',
-    'building',
+    'earlier',
   ]),
   credential: z.string().optional(),
   significance: z.string().min(1),

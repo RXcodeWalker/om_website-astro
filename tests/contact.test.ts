@@ -20,7 +20,8 @@ describe('contact page source', () => {
     expect(page).toContain('site.secondaryNav');
     expect(site).toContain("blogUrl: 'https://blog.beyondthebasics.me'");
     expect(site).toContain('https://github.com/RXcodeWalker');
-    expect(site).toContain('https://www.linkedin.com/in/om-jhamvar-22185b402');
+    expect(site).toContain('https://www.linkedin.com/in/om-jhamvar');
+    expect(site).not.toContain('om-jhamvar-22185b402');
     expect(page.indexOf('Reach me directly')).toBeLessThan(page.indexOf('Send a message'));
   });
 

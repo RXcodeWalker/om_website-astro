@@ -10,6 +10,8 @@ import Aurora from '../components/primitives/Aurora.astro';
 import ProjectArt from '../components/primitives/ProjectArt.astro';
 import Button from '../components/primitives/Button.astro';
 import Icon from '../components/primitives/Icon.astro';
+import Metrics from '../components/primitives/Metrics.astro';
+import SpecSheet from '../components/primitives/SpecSheet.astro';
 import { tocH2s } from '../utils/projects';
 
 interface Props {
@@ -149,6 +151,8 @@ const statusLabels: Record<typeof data.status, string> = {
     </aside>
 
     <div class="case-study__prose reveal">
+      {data.metrics.length > 0 && <Metrics items={data.metrics} />}
+      {data.specs.length > 0 && <SpecSheet items={data.specs} />}
       <Prose dropcap>
         <slot />
       </Prose>

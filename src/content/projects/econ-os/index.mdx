@@ -1,0 +1,80 @@
+---
+title: EconOS
+outcome: Multi-agent economic research with typed contracts and a bounded critic.
+summary: >-
+  AgentOS internship (San Francisco, virtual, August 2026). A multi-agent
+  economic research pipeline: specialists emit Pydantic contracts, a bounded
+  critic can reopen a step a fixed number of times, and a template renderer
+  writes the memo so the model cannot freelance the format.
+kicker: AI · Internship
+
+category: ai
+status: shipped
+year: 2026
+role: AI engineering intern
+collaborators:
+  - AgentOS
+
+stack:
+  - Python
+  - Pydantic
+  - Multi-agent
+  - LLM APIs
+  - Templates
+
+order: 1
+featured: true
+draft: false
+
+links:
+  - label: GitHub
+    href: https://github.com/RXcodeWalker/econ-os
+    kind: repo
+
+specs:
+  - label: Host
+    value: AgentOS · San Francisco, virtual
+  - label: When
+    value: August 2026
+  - label: Constraint
+    value: Reduce ungrounded claims, not add more prose
+  - label: Eval
+    value: Harness in repo
+
+description: >-
+  Multi-agent economic research system with Pydantic contracts, a bounded critic
+  loop, and deterministic memo rendering. Built at AgentOS.
+---
+
+## What it is
+
+EconOS is an economic-research assistant that is not allowed to sound more certain than its evidence. The internship brief was hallucination control, not another chatbot.
+
+The system plans a research question, routes work to specialist agents, validates every claim against a typed contract, lets a critic reopen a step a bounded number of times, then renders the memo from a template. If a number is not in a validated claim object, it cannot appear in the output.
+
+## Architecture
+
+```
+Planner
+  → specialist agents (each emits a Pydantic contract)
+      → schema validation (reject or coerce; never silently pass)
+          → critic (adversarial check; reopen ≤ N times)
+              → deterministic template renderer
+                  → memo
+```
+
+The interesting part is the critic-reopen bound. Unlimited critique loops stall; a fixed N forces either a repaired claim or an explicit "insufficient evidence" slot in the template. The renderer is not an LLM call. It fills fields. That is the point.
+
+## A failure class the critic is for
+
+A specialist asserted a macro figure with no source field. Validation failed the contract. The critic refused to let the planner continue. The renderer therefore could not print the figure. That is the intended behaviour: missing provenance is a hard error, not a footnote the model might skip.
+
+The repo has an eval harness (`python -m app.eval.harness` in `backend`, plus `--live` fixtures). I am not putting a single headline number here until that harness is the source of it. Until then, treat the pipeline as the evidence: typed observations, a sufficiency gate, a critic that can return `NEEDS_REVIEW`, template-only reports.
+
+## What was mine
+
+I designed and implemented EconOS as my AgentOS internship project: evidence-staged agents, the critic, and the deterministic report. The [README](https://github.com/RXcodeWalker/econ-os) is the architecture source of truth. Read that and the code, not this page alone.
+
+## Honest limits
+
+This is not a production Bloomberg terminal. It is an internship system for making multi-agent research harder to lie with. Follow-up work is an eval harness (traceable-claim rate, critic catch rate) and connecting the same discipline to the GST / UPI paper on the [research page](/research).

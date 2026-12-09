@@ -27,7 +27,7 @@ const { featured, remaining } = projectIndexSections(published);
       kicker={`Projects · ${published.length} published`}
       title="Work I can"
       titleAccent="point at."
-      lede="A short list, on purpose. Each entry says what it is, why it exists, and where you can look at it — a live site, a repository, a write-up, or a note when nothing is public yet."
+      lede="Featured work first, then the other public builds. Each entry says what it is, why it exists, and where you can look at it — a live site, a repository, a write-up, or a note when nothing is public yet."
     />
 
     <div class="container project-list">
@@ -72,8 +72,8 @@ const { featured, remaining } = projectIndexSections(published);
         heading="Want the longer"
         accent="story?"
         text="The decisions, the dead ends, and what I would change are written up on the blog as the work happens."
-        href={site.blogUrl}
-        label="Read the writing"
+        href={site.writingUrl}
+        label="Read the building notes"
         external
       />
     </div>

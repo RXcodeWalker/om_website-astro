@@ -48,8 +48,8 @@ describe('now band wiring', () => {
   const nowYaml = read('../src/data/now.yaml');
   const nowBand = read('../src/components/patterns/NowBand.astro');
 
-  it('names french-coach from YAML and only links when projectHref is passed', () => {
-    expect(nowYaml).toMatch(/^  project: french-coach$/m);
+  it('names econ-os from YAML and only links when projectHref is passed', () => {
+    expect(nowYaml).toMatch(/^  project: econ-os$/m);
     expect(nowBand).toContain('projectHref?: string');
     expect(nowBand).toContain('projectHref &&');
     expect(nowBand).toContain('Related project');

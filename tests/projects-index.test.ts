@@ -87,13 +87,15 @@ describe('project content — no fabricated claims', () => {
   const frenchCoach = read('../src/content/projects/french-coach/index.mdx');
   const robot = read('../src/content/projects/robot/index.mdx');
 
-  it('includes the verified French Coach GitHub URL', () => {
-    expect(frenchCoach).toContain('https://github.com/RXcodeWalker/french-coach');
+  it('includes the live French Coach URLs, not the abandoned repo', () => {
+    expect(frenchCoach).toContain('https://github.com/RXcodeWalker/frenchcoach2.0');
+    expect(frenchCoach).toContain('https://github.com/RXcodeWalker/french-coach-backend');
     expect(frenchCoach).toContain('https://french.beyondthebasics.me');
+    expect(frenchCoach).not.toContain('https://github.com/RXcodeWalker/french-coach\n');
   });
 
-  it('does not invent a robot repository or metrics', () => {
-    expect(robot).not.toMatch(/github\.com/i);
+  it('does not invent robot traction metrics', () => {
+    expect(robot).toContain('https://github.com/RXcodeWalker/iit-robotics-2026');
     expect(robot).not.toMatch(/^metrics:/m);
     expect(robot).not.toMatch(/\b\d+\s+(users|downloads|stars|awards)\b/i);
   });
@@ -159,11 +161,12 @@ describe('featured split', () => {
   });
 });
 
-describe('homepage ignores featured', () => {
+describe('homepage featured slice', () => {
   const homepage = read('../src/pages/index.astro');
 
-  it('renders compact entries sorted by order and does not split featured', () => {
+  it('renders compact featured work on the home bento, not featured-variant cards', () => {
     expect(homepage).toContain('variant="compact"');
+    expect(homepage).toContain('project.data.featured');
     expect(homepage).not.toContain('projectIndexSections');
     expect(homepage).not.toContain('variant="featured"');
   });

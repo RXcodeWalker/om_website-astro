@@ -34,19 +34,25 @@ const baseAchievement = {
 };
 
 describe('achievement inventory', () => {
-  it('contains exactly the four known entries, in file order', () => {
+  it('contains the credential inventory in file order', () => {
     expect(yamlIds).toEqual([
+      'agentos-2026',
       'igcse-2026',
       'delf-b1-2025',
+      'immerse-essay-2025',
+      'space-apps-2026',
       'lodha-genius-2025',
+      'makers-asylum-2025',
       'lcm-grade-8-guitar',
+      'cubing',
+      'akanksha-tutoring',
+      'bribooks-2022',
     ]);
   });
 
-  it('does not introduce invented project associations or extra entries', () => {
-    expect(yaml).not.toMatch(/^  project:/m);
-    expect(yaml).not.toMatch(/french-coach|line-follower|robot/i);
+  it('does not invent Harvard YLC or treat Bribooks as a professional press', () => {
     expect(yaml).not.toMatch(/Youth Lead the Change|Harvard YLC/i);
+    expect(yamlBlock('bribooks-2022')).toMatch(/guided platform/i);
   });
 
   it('marks Lodha as programmes and does not highlight DELF', () => {
@@ -129,7 +135,7 @@ describe('grouping and related project', () => {
   it('still renders a one-item group when that domain has data', () => {
     const groups = achievementGroups([entry('programmes', '2025-06-01')]);
     expect(groups).toHaveLength(1);
-    expect(groups[0]?.label).toBe('Fellowships / Programs');
+    expect(groups[0]?.label).toBe('Experience / Programs');
   });
 
   it('sorts highlighted slices newest first', () => {
@@ -162,10 +168,10 @@ describe('achievements page source', () => {
   });
 
   it('does not invent extra category labels or a trophy band', () => {
-    expect(page).not.toContain('Competitions');
     expect(page).not.toContain('Community');
     expect(page).not.toContain('Harvard YLC');
     expect(page).not.toMatch(/trophy|medal|icon tile/i);
+    expect(page).not.toContain('intro-stats');
   });
 
   it('maps highlight to a visual variant instead of duplicating the inventory', () => {

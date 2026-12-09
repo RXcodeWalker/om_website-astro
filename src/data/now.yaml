@@ -4,31 +4,31 @@
 
 - id: current
 
-  updated: 2026-08-23
+  updated: 2026-12-09
 
-  project: french-coach
+  project: econ-os
 
   focus: >-
-    Building French Coach — an AI speaking coach for IGCSE French learners — while reading
-    widely on investing, financial markets, and how capital is allocated. Also thinking about
-    how software and AI can make learning more effective without replacing the learner.
+    Following the AgentOS internship: tightening EconOS, writing a causal paper on
+    Karnataka's July 2025 GST shock and UPI-versus-cash, and shipping French Coach
+    as a live beta for IGCSE speaking.
 
   strands:
     - label: Building
+      title: EconOS
+      detail: >-
+        Multi-agent economic research with typed Pydantic contracts, a bounded
+        critic-reopen loop, and deterministic rendering so the model cannot
+        freelance the final memo.
+
+    - label: Research
+      title: GST & UPI
+      detail: >-
+        Causal econometrics on the July 2025 Karnataka GST enforcement shock and
+        merchant UPI-versus-cash behaviour, using synthetic control and SDID.
+
+    - label: Shipping
       title: French Coach
       detail: >-
-        Building an AI-powered French speaking examiner and learning system. The goal is to give
-        every learner the kind of personalised speaking practice that normally requires a human tutor.
-
-    - label: Learning
-      title: Investing & Finance
-      detail: >-
-        Deepening my understanding of investing, financial markets, businesses, valuation, and
-        how capital is allocated.
-
-    - label: Exploring
-      title: Technology & Learning
-      detail: >-
-        Exploring how technology can make learning more effective without replacing the learner.
-        Interested in how thoughtful software and AI can adapt to the individual while keeping
-        the learner actively engaged in the process.
+        Live IGCSE Paper 3 speaking coach: exam-format mocks, a constrained AI
+        judge, and a rule-based Instant check when no account is used.

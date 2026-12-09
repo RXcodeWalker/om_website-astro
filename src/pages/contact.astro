@@ -29,7 +29,7 @@ const iconFor = (label: string) =>
       kicker="Contact"
       title="Let's"
       titleAccent="talk."
-      lede="A question, a collaboration, or an argument about football tactics — all welcome. I reply within a day or so."
+      lede="Internships, research, product work, or a question about a case study. I reply within a day or so."
     >
       <p slot="meta" class="contact-local">
         <Icon name="clock" />
@@ -101,16 +101,13 @@ const iconFor = (label: string) =>
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {item.label}
+                    {item.href.replace(/^https:\/\/(www\.)?/, '')}
                   </a>
                 </dd>
               </div>
             ))
           }
         </dl>
-        <p class="contact-note">
-          <span class="pulse-dot" aria-hidden="true"></span>Usually replies within 24 hours
-        </p>
       </section>
 
       <section class="contact-form-card glass" aria-labelledby="contact-form-heading">

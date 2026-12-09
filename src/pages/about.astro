@@ -15,14 +15,16 @@ import { relatedProjectHref } from '../utils/achievements';
 
 const projects = publishedProjects(await getCollection('projects'));
 const publishedIds = projects.map((project) => project.id);
+const featured = projects.filter((project) => project.data.featured);
 const now = (await getCollection('now'))[0]?.data;
 
 const glance = [
   { label: 'Based in', value: site.location },
-  { label: 'Grade', value: site.grade },
+  { label: 'Grade', value: '11th grade · IBDP Year 1' },
+  { label: 'Citizenship', value: 'U.S. citizen' },
+  { label: 'HL', value: 'Math AA · Physics · Economics' },
+  { label: 'Diploma', value: 'AIS Dual Diploma' },
   { label: 'Building', value: now?.strands[0]?.title ?? 'Something new' },
-  { label: 'Instruments', value: 'Guitar · Piano · Voice' },
-  { label: 'Follows', value: 'Football · F1 · Tennis · Cricket · NFL' },
 ];
 
 const principles = [
@@ -35,15 +37,15 @@ const principles = [
     text: 'If I cannot say why a choice survived contact with execution, I did not understand it yet.',
   },
   {
-    title: 'Practise daily',
-    text: 'Music taught me what patience actually costs — a more useful lesson than it sounds.',
+    title: 'Calibrate confidence',
+    text: 'Typed contracts, bounded critics, constrained judges. If the system is not sure, it should say so or stay quiet.',
   },
 ];
 ---
 
 <BaseLayout
   title="About"
-  description="Om Jhamvar — how I work, what I am building, and the long-term record this site is for."
+  description="Om Jhamvar — AI engineering intern at AgentOS. IBDP in Mumbai, U.S. citizen, building systems that have to be right."
   jsonLd="BreadcrumbList"
   breadcrumbs={[
     { name: 'Home', item: site.url },
@@ -53,9 +55,9 @@ const principles = [
   <main id="main">
     <PageIntro
       kicker="About"
-      title="I learn by"
-      titleAccent="building things."
-      lede="I am Om Jhamvar, an 11th grade student in Mumbai. I learn best by building things, writing about them, and doing both in public."
+      title="I build systems that"
+      titleAccent="have to be right."
+      lede="I am Om Jhamvar, an 11th grade IBDP student in Mumbai and a U.S. citizen. I learn by building things, writing about them, and putting both in public."
     >
       <aside slot="aside" class="glance glass" aria-labelledby="glance-title">
         <p id="glance-title" class="eyebrow">At a glance</p>
@@ -82,25 +84,25 @@ const principles = [
     >
       <Prose dropcap>
         <p>
-          I started this site so learning would have somewhere to go. Instead of stopping at a
-          tutorial or a class, I try to turn what I am studying into something I can point at — a
-          project, a system, or a piece of writing that will not let me stay vague.
+          I am in IBDP Year 1 at Podar International School, Mumbai, with Higher Level Mathematics
+          Analysis and Approaches, Physics, and Economics, and Standard Level Chemistry, English A,
+          and French B. Alongside IB I am earning an accredited U.S. high school diploma through
+          Academica International Studies (AIS Dual Diploma).
         </p>
         <p>
-          That is also how I check whether I understood anything. If I cannot explain what I built
-          and why a decision survived contact with execution — where it broke, what it cost to
-          fix, what I would do the second time — I did not understand it yet.
+          The work keeps returning to the same constraint: AI that is not allowed to sound more
+          certain than its evidence. That is EconOS at AgentOS, the constrained judge in the
+          speaking coach, and the identification strategy on the research page.
         </p>
         <p>
-          A lot of that habit comes from watching sport as a system, not a highlight reel.
-          Football, Formula 1, tennis, cricket, and the NFL are hours of tactics, decisions under
-          pressure, and patterns over a season. I read code the same way.
+          I check whether I understood anything by whether I can explain a decision after it met
+          execution — where it broke, what it cost to fix, what I would do the second time.
         </p>
         <p>
           Music is the long thread. I play guitar and piano, sing, and have performed at school
           concerts. LCM Grade 8 Guitar with High Distinction took years of graded exams; I am
           working toward the diploma. Daily practice is where I learned what patience actually
-          costs, which is a more useful lesson than it sounds.
+          costs.
         </p>
         <p>
           A month at Ashoka University on the Lodha Genius Programme was the first time my days
@@ -155,19 +157,19 @@ const principles = [
       )
     }
 
-    <Section index="04" kicker="What I build" heading="Tools I" accent="wish I had." id="build">
+    <Section index="04" kicker="What I build" heading="Work I can" accent="point at." id="build">
       <Button slot="action" href="/projects" variant="quiet" size="md">All projects →</Button>
       <Prose>
         <p>
-          The work on this site is narrow on purpose: software that gives a learner more useful
-          practice than a classroom minute allows, and hardware when I need to understand a system
-          in the physical world. Two projects are published so far.
+          Featured case studies first. The rest of the public builds — audio, a hackathon trainer,
+          an early productivity experiment, a first embedded chassis — live on the projects index
+          without pretending they are the spike.
         </p>
       </Prose>
       {
-        projects.length > 0 && (
+        featured.length > 0 && (
           <div class="bento build-grid">
-            {projects.map((project) => (
+            {featured.map((project) => (
               <ProjectEntry
                 project={project}
                 variant="compact"
@@ -184,18 +186,18 @@ const principles = [
       <div class="container">
         <p class="eyebrow"><span class="eyebrow__index">05</span>Direction</p>
         <h2 id="direction" class="direction__heading">
-          A record, <em class="accent-text">not a pitch.</em>
+          Honest work, <em class="accent-text">for people who decide.</em>
         </h2>
         <blockquote class="direction__quote">
-          <p>The first reader is me in six months.</p>
+          <p>The first reader is still me in six months.</p>
         </blockquote>
         <p class="direction__text">
-          I am not using this site as a campaign. I am trying to keep an honest public record of
-          how I think and what I can actually do — the projects, the writing, and the few
-          credentials that have an issuing body. If that is useful to someone else later, good.
+          This site is a public record of what I can actually do — internships, projects, research,
+          and the few credentials that have an issuing body. It is also the packet I want a
+          fellowship reviewer or admissions reader to open. Those are the same job.
         </p>
         <p class="direction__action">
-          <Button href="/achievements" variant="quiet">Achievements →</Button>
+          <Button href="/cv" variant="quiet">Read the CV →</Button>
         </p>
       </div>
     </section>
@@ -206,7 +208,7 @@ const principles = [
         kicker="Contact"
         heading="If you want"
         accent="to talk."
-        text="A question about a project, a collaboration, or an argument about football tactics — the contact page is the right door. I reply within a day or so."
+        text="A question about a project, a collaboration, or an internship — the contact page is the right door. I reply within a day or so."
         href="/contact"
         label="Get in touch"
       />

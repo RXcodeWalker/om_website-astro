@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/patterns/PageIntro.astro';
+import Section from '../components/primitives/Section.astro';
+import Prose from '../components/primitives/Prose.astro';
+import CtaCard from '../components/patterns/CtaCard.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="Research"
+  description="In-progress causal paper: Karnataka's July 2025 GST enforcement shock and merchant UPI-versus-cash behaviour, using synthetic control and SDID."
+  jsonLd="BreadcrumbList"
+  breadcrumbs={[
+    { name: 'Home', item: site.url },
+    { name: 'Research', item: `${site.url}/research` },
+  ]}
+>
+  <main id="main">
+    <PageIntro
+      kicker="Research · in progress"
+      title="GST enforcement"
+      titleAccent="and UPI vs cash."
+      lede="A causal econometric paper on the July 2025 Karnataka GST enforcement shock and whether merchants shifted from cash to UPI. Methods: synthetic control and synthetic difference-in-differences. No finished results yet."
+    />
+
+    <Section
+      index="01"
+      kicker="Question"
+      heading="What happened to"
+      accent="digital payments?"
+      id="question"
+      layout="split"
+    >
+      <Prose dropcap>
+        <p>
+          In July 2025 Karnataka tightened GST enforcement. The question is whether that shock
+          changed merchant payment mix — UPI versus cash — relative to a donor pool of other
+          Indian states that did not receive the same enforcement change at the same time.
+        </p>
+        <p>
+          This is an identification problem, not a dashboard. If the donor pool is contaminated,
+          or if UPI growth is a national trend, a simple before/after in Karnataka is not causal.
+          That is why the design is synthetic control and SDID, not a line chart with a star on
+          July 2025.
+        </p>
+      </Prose>
+    </Section>
+
+    <Section
+      index="02"
+      kicker="Data"
+      heading="Sources with"
+      accent="public names."
+      id="data"
+    >
+      <ul class="research-list">
+        <li class="research-item surface-card">
+          <h3>NPCI</h3>
+          <p>UPI volumes and values. The backbone series for digital retail payments.</p>
+        </li>
+        <li class="research-item surface-card">
+          <h3>PhonePe</h3>
+          <p>Pulse / public insights where they exist at state grain. Not a substitute for NPCI.</p>
+        </li>
+        <li class="research-item surface-card">
+          <h3>RBI</h3>
+          <p>Currency in circulation and payment-system publications for the cash side of the mix.</p>
+        </li>
+        <li class="research-item surface-card">
+          <h3>GSTN</h3>
+          <p>Public GST statistics used to characterise the enforcement shock, not to deanonymise firms.</p>
+        </li>
+      </ul>
+    </Section>
+
+    <Section
+      index="03"
+      kicker="Identification"
+      heading="Why synthetic"
+      accent="control and SDID."
+      id="identification"
+      layout="split"
+    >
+      <Prose>
+        <p>
+          Karnataka is one treated unit. A naive difference-in-differences against “the rest of
+          India” assumes parallel trends that UPI adoption almost certainly violates. Synthetic
+          control builds a weighted donor of other states that matched Karnataka’s pre-period
+          path. Synthetic difference-in-differences (SDID) adds a time-weighting layer so the
+          comparison is not only a single synthetic Karnataka.
+        </p>
+        <p>
+          Validity hangs on the donor pool: states without a comparable GST-enforcement shock in
+          the same window, and pre-period fit that is actually tight. If I cannot show that fit, I
+          do not get to claim a treatment effect. That check is part of the paper, not a footnote.
+        </p>
+      </Prose>
+    </Section>
+
+    <Section
+      index="04"
+      kicker="Status"
+      heading="In progress,"
+      accent="on purpose."
+      id="status"
+      layout="split"
+    >
+      <Prose>
+        <p>
+          There is no finished coefficient on this page, and no figure I would defend in a seminar.
+          What exists is the question, the data list, and the identification plan. A pre-analysis
+          plan and a first synthetic-control plot will go here when they survive a specification
+          check — not before.
+        </p>
+        <p>
+          Related engineering: the AgentOS internship system on the EconOS case study is about
+          stopping language models from inventing citations. This paper is the same ethic applied
+          to state-level payments data.
+        </p>
+      </Prose>
+    </Section>
+
+    <div class="research-cta">
+      <CtaCard
+        id="research-cta"
+        kicker="Next"
+        heading="The internship"
+        accent="system."
+        text="EconOS is the public engineering artifact next to this paper: typed claims, a bounded critic, template-only memos."
+        href="/projects/econ-os"
+        label="Read EconOS"
+      />
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .research-list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .research-item {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border-radius: var(--radius-xl);
+  }
+
+  .research-item h3 {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+
+  .research-item p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .research-cta {
+    padding-top: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .research-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

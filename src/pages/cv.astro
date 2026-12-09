@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/primitives/Button.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="CV"
+  description="One-page CV for Om Jhamvar — AgentOS intern, EconOS, French Coach, IBDP Mumbai, U.S. citizen."
+  jsonLd="BreadcrumbList"
+  breadcrumbs={[
+    { name: 'Home', item: site.url },
+    { name: 'CV', item: `${site.url}/cv` },
+  ]}
+>
+  <main id="main" class="cv">
+    <div class="container cv__toolbar">
+      <p class="cv__hint">One page. Print or save as PDF from the browser.</p>
+      <div class="cv__actions">
+        <Button href={`mailto:${site.email}`} variant="secondary" size="md">Email</Button>
+        <Button type="button" variant="primary" size="md" class="js-print-cv">Print / PDF</Button>
+      </div>
+    </div>
+
+    <article class="container cv__sheet">
+      <header class="cv__head">
+        <div>
+          <h1>Om Jhamvar</h1>
+          <p class="cv__tag">{site.tagline}</p>
+        </div>
+        <ul class="cv__contacts">
+          <li>{site.location} · U.S. citizen</li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.url}>{site.url.replace('https://', '')}</a></li>
+          <li><a href="https://github.com/RXcodeWalker">github.com/RXcodeWalker</a></li>
+          <li>
+            <a href="https://www.linkedin.com/in/om-jhamvar">linkedin.com/in/om-jhamvar</a>
+          </li>
+        </ul>
+      </header>
+
+      <section>
+        <h2>Education</h2>
+        <p>
+          <strong>Podar International School, Mumbai</strong> — IBDP Year 1 (Grade 11). HL:
+          Mathematics AA, Physics, Economics. SL: Chemistry, English A, French B.
+        </p>
+        <p>
+          <strong>Academica International Studies</strong> — AIS Dual Diploma, accredited U.S. high
+          school diploma alongside IB. U.S. citizen.
+        </p>
+        <p>
+          <strong>Cambridge IGCSE</strong> — 8 A* (March 2026), including 97% in International
+          Mathematics, Physics, and French.
+        </p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <p>
+          <strong>AI Engineering Intern, AgentOS</strong> — San Francisco, virtual · August 2026.
+          Designed and built EconOS, a multi-agent economic research system: Pydantic contracts,
+          bounded adversarial critic-reopen loops, deterministic template rendering to reduce
+          ungrounded LLM claims.
+        </p>
+      </section>
+
+      <section>
+        <h2>Selected work</h2>
+        <p>
+          <strong>EconOS</strong> — Multi-agent economic research with typed contracts and a
+          bounded critic. <a href="https://github.com/RXcodeWalker/econ-os">github.com/RXcodeWalker/econ-os</a>
+        </p>
+        <p>
+          <strong>French Coach</strong> — Live IGCSE Paper 3 speaking coach (React, Vite, FastAPI,
+          constrained AI judge; guest path is rule-based).{' '}
+          <a href="https://french.beyondthebasics.me">french.beyondthebasics.me</a>
+        </p>
+        <p>
+          <strong>GST / UPI paper</strong> — In progress. Causal analysis of the July 2025
+          Karnataka GST enforcement shock and merchant UPI-versus-cash behaviour (synthetic
+          control and SDID; NPCI, PhonePe, RBI, GSTN).{' '}
+          <a href={`${site.url}/research`}>beyondthebasics.me/research</a>
+        </p>
+        <p>
+          <strong>Other public builds</strong> — FretDSP (real-time polyphonic tab prototype);
+          Outpost Commander (NASA Space Apps participant entry); first embedded line-follower at
+          an IIT makerspace after Maker's Asylum (CAD, KiCad, soldering).
+        </p>
+      </section>
+
+      <section>
+        <h2>Selected credentials</h2>
+        <p>DELF B1 distinction (90%); DELF A2 distinction; Lodha Genius Programme, Ashoka University (Jun 2025); Immerse Education Essay Competition Merit Award (2025); LCM Grade 8 Guitar, High Distinction; NASA Space Apps Challenge participant.</p>
+      </section>
+    </article>
+  </main>
+</BaseLayout>
+
+<script>
+  document.querySelector('.js-print-cv')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .cv {
+    padding-top: calc(var(--header-h) + var(--space-6));
+    padding-bottom: var(--space-9);
+  }
+
+  .cv__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .cv__hint {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .cv__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .cv__sheet {
+    max-width: 52rem;
+    padding: var(--space-7);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    background: var(--surface-raised);
+  }
+
+  .cv__head {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .cv__head h1 {
+    margin: 0;
+    font-size: var(--step-4);
+  }
+
+  .cv__tag {
+    margin: var(--space-2) 0 0;
+    color: var(--text-secondary);
+  }
+
+  .cv__contacts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.2em;
+    font-size: var(--step--1);
+  }
+
+  .cv__sheet h2 {
+    margin: var(--space-5) 0 var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .cv__sheet p {
+    margin: 0 0 var(--space-3);
+    max-width: var(--measure-prose);
+  }
+
+  @media (min-width: 768px) {
+    .cv__head {
+      grid-template-columns: 1fr auto;
+      align-items: start;
+    }
+
+    .cv__contacts {
+      text-align: right;
+    }
+  }
+
+  @media print {
+    :global(body .site-header),
+    :global(body .site-footer),
+    :global(main.cv) .cv__toolbar {
+      display: none;
+    }
+
+    :global(main.cv) {
+      padding: 0;
+    }
+
+    :global(main.cv) .cv__sheet {
+      border: 0;
+      padding: 0;
+      max-width: none;
+    }
+  }
+</style>

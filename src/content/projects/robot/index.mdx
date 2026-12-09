@@ -1,11 +1,12 @@
 ---
 title: Line-Follower Robot
-outcome: Autonomous line-follower with obstacle detection, clearance flap, and app control.
+outcome: First closed-loop embedded build — line, obstacle, and manual override.
 summary: >-
-  Built at an IIT makerspace: an IR sensor follows a black line autonomously, ultrasonic sensors
-  detect obstacles ahead, and a servo-driven flap clears objects out of the path. A companion app
-  provides manual override and direct control over the robot's movement.
-kicker: Hardware
+  A 10-day physical prototype at an IIT makerspace, after Grade 10 training at
+  Maker's Asylum (Fusion 360, KiCad, soldering, IoT). An IR sensor follows a
+  black line, ultrasonics trigger a servo flap, and a companion app can take
+  over. The hard part was three control modes that must not fight.
+kicker: Hardware · First build
 
 category: hardware
 status: experiment
@@ -14,21 +15,53 @@ role: Designer & developer
 
 stack:
   - IR sensor
-  - Ultrasonic sensor
-  - Servo motor
+  - Ultrasonic
+  - Servo
   - App control
+  - CAD / PCB
 
-order: 2
+order: 7
+featured: false
 draft: false
 
+links:
+  - label: GitHub
+    href: https://github.com/RXcodeWalker/iit-robotics-2026
+    kind: repo
+
 linksNote: >-
-  Built as a physical prototype at an IIT makerspace. No public repository or deployment link.
+  Physical prototype from a 10-day IIT makerspace. Notes and docs are in the
+  repo. This is a first embedded build, not a research robot.
 
 description: >-
-  An autonomous line-following robot with obstacle detection, a servo-driven clearance flap,
-  and a companion app for manual control. Built at an IIT makerspace.
+  First closed-loop embedded system: line-following, obstacle clearance, and
+  app override. Built at an IIT makerspace after Maker's Asylum training.
 ---
 
-The robot follows a black line using an IR sensor, navigating a path autonomously. When the ultrasonic sensors detect an obstacle ahead, a servo motor activates a flap that pushes the object out of the way. A companion app provides manual override — direct control over movement when autonomous navigation is not the goal.
+## What this is (and is not)
 
-The interesting part was integrating the three control modes (autonomous line-following, obstacle clearance, manual override) without them interfering with each other. Built and tested at an IIT makerspace.
+This is a **first embedded build**, not an autonomous robotics lab. Line-followers are a standard beginner kit. I am not claiming otherwise.
+
+The honest reason it is here: I needed a closed-loop physical system after Maker's Asylum (Fusion 360, KiCad, electronics, soldering, IoT, VR in Grade 10), and a 10-day IIT makerspace in June 2026 was the place to put those skills on a chassis.
+
+## Control modes
+
+Three modes had to share the same actuators:
+
+1. **Autonomous line-follow** — IR sensor on a black line.
+2. **Obstacle clearance** — ultrasonic trigger, servo flap pushes the object aside.
+3. **Manual override** — companion app takes the wheels.
+
+The interesting part was arbitration: override must beat autonomy; clearance must pause line-follow; returning to the line after a shove must not oscillate. That state machine, not the IR sensor, is the lesson.
+
+```
+idle → follow
+follow → clear   (ultrasonic hit)
+clear  → follow  (path open)
+any    → manual  (app)
+manual → follow  (app release)
+```
+
+## What I would do next
+
+Photograph the wiring, publish the arbitration sketch in the [repo](https://github.com/RXcodeWalker/iit-robotics-2026), and if I design a board, show the KiCad render. Until then, treat this as documented shop time, not a hardware spike that competes with EconOS or French Coach.

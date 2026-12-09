@@ -2,6 +2,19 @@
 # note explaining why it is hard. Aspirations have no issuer and therefore
 # cannot be listed here. Evidence links are optional — absence is not a defect.
 
+- id: agentos-2026
+  title: AI Engineering Intern
+  issuer: AgentOS
+  date: 2026-08-01
+  domain: programmes
+  credential: Internship
+  significance: >-
+    Remote internship with AgentOS (San Francisco). Built EconOS, a multi-agent
+    economic research system with typed contracts, a bounded critic loop, and
+    deterministic rendering to reduce ungrounded LLM claims.
+  highlight: true
+  project: econ-os
+
 - id: igcse-2026
   title: Cambridge IGCSE
   issuer: Cambridge Assessment International Education
@@ -10,7 +23,7 @@
   credential: 8 A*
   significance: >-
     Eight A* grades in the March 2026 sitting, including 97% in International
-    Mathematics and Physics.
+    Mathematics, Physics, and French — the exam French Coach is built around.
   highlight: true
 
 - id: delf-b1-2025
@@ -18,10 +31,38 @@
   issuer: France Éducation international
   date: 2025-12-01
   domain: academics
-  credential: Distinction
+  credential: 90% · Distinction
   significance: >-
-    Independent-user French (CEFR B1), awarded with distinction after a
-    four-skill examination of listening, speaking, reading and writing.
+    Independent-user French (CEFR B1) at 90%, distinction, after a four-skill
+    examination of listening, speaking, reading and writing. Also holds DELF A2
+    with distinction.
+
+- id: immerse-essay-2025
+  title: Essay Competition Merit Award
+  issuer: Immerse Education
+  date: 2025-08-01
+  domain: building
+  credential: Merit
+  significance: >-
+    Merit award in the 2025 Immerse Education Essay Competition, a judged
+    writing contest rather than a participation certificate.
+
+- id: space-apps-2026
+  title: NASA Space Apps Challenge
+  issuer: NASA
+  date: 2026-10-01
+  domain: building
+  significance: >-
+    Built Outpost Commander, a browser-based junior astronaut mission trainer,
+    as a Space Apps Challenge entry. Participant, not a global winner.
+  project: space-apps
+  evidence:
+    - label: Live demo
+      href: https://space-apps-challenge-om.vercel.app
+      kind: live
+    - label: GitHub
+      href: https://github.com/RXcodeWalker/space-apps-challenge-om
+      kind: repo
 
 - id: lodha-genius-2025
   title: Lodha Genius Programme
@@ -41,6 +82,17 @@
       href: https://blog.beyondthebasics.me/article/my-summer-at-ashoka-university
       kind: writeup
 
+- id: makers-asylum-2025
+  title: Maker's Asylum
+  issuer: Maker's Asylum
+  date: 2025-04-01
+  domain: programmes
+  significance: >-
+    Grade 10 makerspace training in Fusion 360 CAD, KiCad PCB design, electronics,
+    soldering, IoT, and VR — the hardware foundation used later at an IIT
+    makerspace.
+  project: robot
+
 - id: lcm-grade-8-guitar
   title: Guitar, Grade 8
   issuer: London College of Music
@@ -51,3 +103,32 @@
     Pre-diploma standard, reached after roughly five years of graded examinations,
     including a solo performance programme at annual concerts.
   highlight: true
+
+- id: cubing
+  title: Speedcubing competitions
+  issuer: Organised cubing competition
+  date: 2024-12-01
+  domain: sport
+  significance: >-
+    Competed in cubing events. No public WCA profile is linked yet; this is a
+    verifiable hobby, not a technical spike.
+
+- id: akanksha-tutoring
+  title: Volunteer tutoring
+  issuer: Akanksha Foundation
+  date: 2024-06-01
+  domain: leadership
+  significance: >-
+    Volunteer tutoring with the Akanksha Foundation. Service hours and subjects
+    taught are available on request; this is unpaid classroom support, not a
+    research credential.
+
+- id: bribooks-2022
+  title: Two books (Grade 7)
+  issuer: Bribooks
+  date: 2022-06-01
+  domain: earlier
+  significance: >-
+    Two short books published through Bribooks, a guided platform for young
+    writers. Kept here as an early writing record, not as a professional
+    publication.

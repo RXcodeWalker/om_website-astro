@@ -16,6 +16,20 @@ import { relatedProjectHref, sortAchievementsNewestFirst } from '../utils/achiev
 
 const projects = publishedProjects(await getCollection('projects'));
 const publishedIds = projects.map((project) => project.id);
+const featuredWork = projects.filter((project) => project.data.featured);
+const homeProjects = featuredWork.length > 0 ? featuredWork : projects;
+
+const experience = [
+  {
+    org: 'AgentOS',
+    role: 'AI Engineering Intern',
+    when: 'Aug 2026',
+    where: 'San Francisco · virtual',
+    detail:
+      'Built EconOS — a multi-agent economic research system with typed Pydantic contracts, a bounded critic-reopen loop, and deterministic template rendering to reduce ungrounded LLM claims.',
+    href: '/projects/econ-os',
+  },
+];
 
 const nowEntries = await getCollection('now');
 const now = nowEntries[0]?.data;
@@ -53,26 +67,27 @@ const proof = allAchievements.map((item) =>
       <div class="container hero__inner">
         <p class="eyebrow hero__eyebrow hero-in" style="--d: 0">
           <span class="pulse-dot" aria-hidden="true"></span>
-          Om Jhamvar · {site.location.split(',')[0]} · {site.grade}
+          Om Jhamvar · {site.location.split(',')[0]} · IBDP Year 1 · U.S. citizen
         </p>
         <h1 id="hero-title" class="hero__title">
-          <span class="hero__line"><span class="hero__line-inner" style="--d: 1">I build the tools</span></span>
-          <span class="hero__line"><span class="hero__line-inner" style="--d: 2"><em class="accent-text">I wish I'd had.</em></span></span>
+          <span class="hero__line"><span class="hero__line-inner" style="--d: 1">I build AI systems</span></span>
+          <span class="hero__line"><span class="hero__line-inner" style="--d: 2"><em class="accent-text">that have to be right.</em></span></span>
         </h1>
         <div class="hero__row">
           <div class="hero__copy">
             <p class="hero__lede hero-in" style="--d: 3">
-              Currently: an AI speaking coach for IGCSE French learners, and an autonomous
-              robot built at an IIT makerspace. This site keeps the work honest and in public.
+              AI engineering intern at AgentOS. Built EconOS, a live IGCSE speaking coach,
+              and a causal paper on GST enforcement and UPI. IBDP (HL Math AA, Physics,
+              Economics) alongside an accredited U.S. diploma.
             </p>
             <div class="hero__actions hero-in" style="--d: 4">
               <Button href="/projects" variant="primary" size="lg" arrow magnetic>See the work</Button>
-              <Button href="/about" variant="secondary" size="lg">About me</Button>
+              <Button href="/cv" variant="secondary" size="lg">CV</Button>
             </div>
           </div>
           {now && <NowCard entry={now} projectHref={relatedProjectHref(now.project, publishedIds)} />}
         </div>
-        <a class="hero__scroll tap-target" href="#projects-heading">
+        <a class="hero__scroll tap-target" href="#experience">
           <span>Scroll</span>
           <span class="hero__scroll-line" aria-hidden="true"></span>
         </a>
@@ -80,19 +95,46 @@ const proof = allAchievements.map((item) =>
       {proof.length > 0 && <ProofMarquee items={proof} />}
     </section>
 
-    {/* ── 2. Selected work ────────────────────────────────────── */}
+    {/* ── 2. Experience ───────────────────────────────────────── */}
     <Section
       index="01"
+      kicker="Experience"
+      heading="Where the work"
+      accent="was hired."
+      id="experience"
+      headingLevel="h2"
+    >
+      <div class="experience-list">
+        {experience.map((job) => (
+          <article class="experience surface-card reveal">
+            <p class="experience__meta">
+              <span>{job.org}</span>
+              <span>{job.when}</span>
+              <span>{job.where}</span>
+            </p>
+            <h3 class="experience__role">{job.role}</h3>
+            <p class="experience__detail">{job.detail}</p>
+            <a class="link-arrow link-ui tap-target" href={job.href}>
+              EconOS case study <span class="link-arrow__icon" aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </Section>
+
+    {/* ── 3. Selected work ────────────────────────────────────── */}
+    <Section
+      index="02"
       kicker="Selected work"
       heading="Projects"
-      accent="built in public."
+      accent="that carry the spike."
       id="projects-heading"
       headingLevel="h2"
     >
       <Button slot="action" href="/projects" variant="quiet" size="md">All projects →</Button>
-      {projects.length > 0 ? (
+      {homeProjects.length > 0 ? (
         <div class="bento">
-          {projects.map((project) => (
+          {homeProjects.map((project) => (
             <ProjectEntry
               project={project}
               variant="compact"
@@ -111,7 +153,7 @@ const proof = allAchievements.map((item) =>
     {/* ── 3. Achievements ─────────────────────────────────────── */}
     {highlights.length > 0 && (
       <Section
-        index="02"
+        index="03"
         kicker="Evidence"
         heading="Achievements"
         accent="awarded, not claimed."
@@ -128,23 +170,27 @@ const proof = allAchievements.map((item) =>
     )}
 
     {/* ── 4. About preview ────────────────────────────────────── */}
-    <Section index="03" kicker="The person" heading="About me" id="about" headingLevel="h2">
+    <Section index="04" kicker="The person" heading="About me" id="about" headingLevel="h2">
       <div class="about-preview">
         <blockquote class="about-preview__quote reveal reveal--blur">
-          <p>I learn by <em class="accent-text">building things</em> and writing about them.</p>
+          <p>I build systems that <em class="accent-text">should not hallucinate.</em></p>
         </blockquote>
         <div class="about-preview__body reveal" style="--i: 1">
           <p>
-            Guitar and music are the other serious thread — LCM Grade 8 with High Distinction,
-            working toward diploma level, daily practice. I analyse sport the same way I analyse
-            code: as systems where structure decides outcomes.
+            Grade 11 at Podar International School, Mumbai. IBDP with HL Math AA, Physics, and
+            Economics; SL Chemistry, English A, and French B. U.S. citizen completing an accredited
+            U.S. high school diploma through Academica International Studies (AIS Dual Diploma)
+            alongside IB.
           </p>
-          <p>This site is the long-term record of how I think and what I can do.</p>
+          <p>
+            Guitar is the other serious thread — LCM Grade 8 with High Distinction, working toward
+            diploma level. Daily practice is where I learned what patience actually costs.
+          </p>
           <ul class="about-preview__facts">
-            <li class="chip">Guitar · LCM Grade 8</li>
-            <li class="chip">Piano</li>
-            <li class="chip">Football</li>
-            <li class="chip">Formula 1</li>
+            <li class="chip">IBDP · HL Math AA</li>
+            <li class="chip">U.S. citizen</li>
+            <li class="chip">AIS Dual Diploma</li>
+            <li class="chip">LCM Grade 8 Guitar</li>
             <li class="chip">Mumbai</li>
           </ul>
           <div>
@@ -154,9 +200,9 @@ const proof = allAchievements.map((item) =>
       </div>
     </Section>
 
-    {/* ── 5. Writing ──────────────────────────────────────────── */}
-    <Section index="04" kicker="Writing" heading="Selected essays" id="writing" headingLevel="h2">
-      <Button slot="action" href={site.blogUrl} variant="quiet" size="md" external>Explore all writing ↗</Button>
+    {/* ── 6. Writing ──────────────────────────────────────────── */}
+    <Section index="05" kicker="Writing" heading="Selected essays" id="writing" headingLevel="h2">
+      <Button slot="action" href={site.writingUrl} variant="quiet" size="md" external>Building notes ↗</Button>
       {picks.length > 0 ? (
         <div class="post-list">
           {picks.map((pick, i) => (
@@ -185,7 +231,7 @@ const proof = allAchievements.map((item) =>
         kicker="Contact"
         heading="Have an idea worth"
         accent="building?"
-        text="Open to collaboration, academic conversations, project discussions, and opportunities. I reply to everything within a day or so."
+        text="Open to internships, research conversations, and product work. I reply within a day or so."
         href="/contact"
         label="Get in touch"
       />
@@ -409,5 +455,41 @@ const proof = allAchievements.map((item) =>
 
   .home-cta {
     padding-block: var(--section-gap) 0;
+  }
+
+  .experience-list {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .experience {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    padding: var(--space-6);
+    border-radius: var(--radius-2xl);
+  }
+
+  .experience__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .experience__role {
+    margin: 0;
+    font-size: var(--step-2);
+  }
+
+  .experience__detail {
+    margin: 0;
+    max-width: var(--measure-prose);
+    color: var(--text-secondary);
   }
 </style>

@@ -13,12 +13,6 @@ const publishedIds = publishedProjects(await getCollection('projects')).map((ent
 const entries = await getCollection('achievements');
 const achievements = entries.map((entry) => entry.data);
 const groups = achievementGroups(achievements);
-const issuerCount = new Set(achievements.map((a) => a.issuer)).size;
-const stats = [
-  { value: String(achievements.length), label: 'Credentials' },
-  { value: String(groups.length), label: 'Areas' },
-  { value: String(issuerCount), label: 'Issuing bodies' },
-];
 ---
 
 <BaseLayout
@@ -35,19 +29,8 @@ const stats = [
       kicker="Achievements"
       title="Awarded,"
       titleAccent="not claimed."
-      lede="A short list of things that were awarded, not claimed. Each one names who issued it and what the standard actually is."
-    >
-      <dl slot="meta" class="intro-stats">
-        {
-          stats.map((s) => (
-            <div>
-              <dt>{s.label}</dt>
-              <dd class="tabular-nums accent-text">{s.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </PageIntro>
+      lede="Things that were awarded, not claimed. Each one names who issued it and what the standard actually is. Internships and programmes sit with the paper they produced."
+    />
 
     <div class="container">
       {
@@ -92,7 +75,7 @@ const stats = [
         heading="The story behind"
         accent="the paper."
         text="Most of these came with a lesson worth more than the grade. The longer versions are on the blog."
-        href={site.blogUrl}
+        href={site.writingUrl}
         label="Read the writing"
         external
       />
@@ -101,34 +84,6 @@ const stats = [
 </BaseLayout>
 
 <style>
-  .intro-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-7);
-    margin: 0;
-  }
-
-  .intro-stats > div {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: var(--space-1);
-  }
-
-  .intro-stats dt {
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    letter-spacing: var(--tracking-mono);
-    text-transform: uppercase;
-    color: var(--text-secondary);
-  }
-
-  .intro-stats dd {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--step-4);
-    line-height: 1;
-  }
-
   .group {
     padding-block: var(--space-8);
     border-top: 1px solid var(--glass-border);

@@ -104,23 +104,20 @@ describe('content honesty', () => {
   const frenchCoach = read('../src/content/projects/french-coach/index.mdx');
   const robot = read('../src/content/projects/robot/index.mdx');
 
-  it('keeps French Coach live, GitHub, essay, and thumbnail', () => {
+  it('keeps French Coach live, current repos, essay, and thumbnail', () => {
     expect(frenchCoach).toContain('https://french.beyondthebasics.me');
-    expect(frenchCoach).toContain('https://github.com/RXcodeWalker/french-coach');
+    expect(frenchCoach).toContain('https://github.com/RXcodeWalker/frenchcoach2.0');
     expect(frenchCoach).toContain(
       'https://blog.beyondthebasics.me/article/why-i-started-building-french-coach',
     );
     expect(frenchCoach).toContain('thumbnail:');
-    expect(frenchCoach).not.toMatch(/^metrics:/m);
     expect(frenchCoach).not.toMatch(/^journey:/m);
   });
 
-  it('keeps robot as a note-only prototype without unused headings', () => {
-    expect(robot).toContain('linksNote:');
-    expect(robot).not.toMatch(/github\.com/i);
+  it('keeps robot as a first embedded build with a public repo', () => {
+    expect(robot).toContain('https://github.com/RXcodeWalker/iit-robotics-2026');
     expect(robot).not.toMatch(/^##\s+Results/m);
     expect(robot).not.toMatch(/^##\s+Gallery/m);
-    expect(robot).not.toMatch(/^##\s+What I'?d Do Next/m);
   });
 });
 

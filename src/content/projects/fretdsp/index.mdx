@@ -1,0 +1,47 @@
+---
+title: FretDSP
+outcome: Real-time polyphonic guitar tablature from live acoustic audio.
+summary: >-
+  A browser tablature engine that listens to an acoustic guitar and attempts
+  polyphonic transcription in real time. Built because I play (LCM Grade 8 High
+  Distinction) and wanted the computer to hear chords, not just a monophonic
+  pitch tracker. Treat the live demo as a prototype, not a Shazam for guitar.
+kicker: Audio · DSP
+
+category: tool
+status: experiment
+year: 2026
+role: Designer & developer
+
+stack:
+  - JavaScript
+  - Web Audio
+  - DSP
+  - Vercel
+
+order: 3
+featured: false
+draft: false
+
+links:
+  - label: Live demo
+    href: https://guitar-tabs-bice.vercel.app
+    kind: live
+  - label: GitHub
+    href: https://github.com/RXcodeWalker/guitar-tabs
+    kind: repo
+
+description: >-
+  Real-time acoustic and polyphonic tablature engine in the browser. Prototype,
+  not a finished transcription product.
+---
+
+## What it is
+
+FretDSP (the live title is still "FretDSP — Real-Time Acoustic & Polyphonic Tablature Engine") takes microphone audio and tries to write guitar tab while you play. Polyphonic transcription is the actual problem; detecting a single plucked note is the easy subset.
+
+## Honest status
+
+This is an experiment with a public URL. I have not published an accuracy table against labelled recordings. If you try it, use a quiet room and a clean acoustic signal. A demo clip belongs here once I record one.
+
+The code is in [`guitar-tabs`](https://github.com/RXcodeWalker/guitar-tabs).

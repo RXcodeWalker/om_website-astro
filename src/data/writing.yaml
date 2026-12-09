@@ -2,6 +2,16 @@
 # Order is curated — do not sort automatically.
 # Each URL must be a full absolute URL to the post on the blog subdomain.
 
+- id: french-coach-wrong-features
+  title: I Spent Months Polishing the Wrong Features
+  url: https://blog.beyondthebasics.me/article/i-spent-months-polishing-the-wrong-features
+  date: 2026-10-17
+  excerpt: >-
+    Constrained AI judging, deterministic guardrails, and the features I cut after
+    they failed to help anyone actually speak. Marks are practice estimates, not
+    official Cambridge grades.
+  why: The most technical public write-up of how French Coach actually works.
+
 - id: french-coach-origin
   title: Why I Started Building French Coach
   url: https://blog.beyondthebasics.me/article/why-i-started-building-french-coach
@@ -18,11 +28,3 @@
   excerpt: >-
     A month living on campus at Ashoka University as part of the Lodha Genius Programme. On
     independence, discomfort, and what it actually means to own your time.
-
-- id: tribute-jota
-  title: "Beyond the Badge: A Tribute to Jota"
-  url: https://blog.beyondthebasics.me/article/beyond-the-badge-a-tribute-to-jota
-  date: 2025-07-03
-  excerpt: >-
-    Football makes it easy to reduce people to shirts and rivalries. Losing Diogo Jota at 28
-    is a reminder of what lies behind the opposition kit.

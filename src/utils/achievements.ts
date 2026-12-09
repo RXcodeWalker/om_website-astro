@@ -2,11 +2,12 @@ import type { AchievementDomain } from '../schemas/achievement';
 
 export const ACHIEVEMENT_DOMAIN_LABELS: Record<AchievementDomain, string> = {
   academics: 'Academic',
-  programmes: 'Fellowships / Programs',
+  programmes: 'Experience / Programs',
+  building: 'Competitions',
   music: 'Music',
   sport: 'Sport',
-  leadership: 'Leadership',
-  building: 'Building',
+  leadership: 'Service',
+  earlier: 'Earlier',
 };
 
 const DOMAIN_ORDER = Object.keys(ACHIEVEMENT_DOMAIN_LABELS) as AchievementDomain[];
