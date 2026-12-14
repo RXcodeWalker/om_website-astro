@@ -83,8 +83,8 @@ const { featured, remaining } = projectIndexSections(published);
 <style is:global>
   .project-list {
     display: grid;
-    gap: var(--space-6);
-    padding-top: var(--space-6);
+    gap: var(--space-5);
+    padding-top: var(--space-4);
   }
 
   .projects-cta {
@@ -102,7 +102,11 @@ const { featured, remaining } = projectIndexSections(published);
 
   @media (min-width: 768px) {
     .project-entry--row {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 5fr 7fr;
+    }
+
+    .project-entry--row:nth-of-type(even) {
+      grid-template-columns: 7fr 5fr;
     }
 
     .project-entry--row > .project-entry__stage {
@@ -112,7 +116,7 @@ const { featured, remaining } = projectIndexSections(published);
 
     .project-entry--row > .project-entry__body {
       align-content: center;
-      padding: var(--space-6);
+      padding: var(--space-5);
     }
 
     .project-entry--row:nth-of-type(even) > .project-entry__stage {
@@ -122,8 +126,7 @@ const { featured, remaining } = projectIndexSections(published);
 
   @media (min-width: 1024px) {
     .project-entry--featured {
-      grid-template-columns: 7fr 5fr;
-      min-height: 520px;
+      grid-template-columns: 1fr 1fr;
     }
 
     .project-entry--featured > .project-entry__stage {
@@ -133,7 +136,7 @@ const { featured, remaining } = projectIndexSections(published);
 
     .project-entry--featured > .project-entry__body {
       align-content: center;
-      padding: var(--space-8) var(--space-7);
+      padding: var(--space-6);
     }
   }
 </style>

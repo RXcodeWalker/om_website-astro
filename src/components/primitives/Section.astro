@@ -69,12 +69,12 @@ const HeadingTag = headingLevel;
 
 <style is:global>
   .section-band {
-    padding-block: var(--section-gap);
+    padding-block: calc(var(--section-gap) / 2);
   }
 
   .section-band__inner {
     display: grid;
-    gap: var(--space-7);
+    gap: var(--space-5);
   }
 
   .section-band__head {
@@ -87,7 +87,7 @@ const HeadingTag = headingLevel;
 
   .section-band__titles {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-2);
   }
 
   .section-band__heading {

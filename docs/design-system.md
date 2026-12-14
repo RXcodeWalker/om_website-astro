@@ -535,16 +535,17 @@ Harvested from the unimported `tokens.css`, with the alias tier deleted:
   --space-4:  1rem;     /* 16px */
   --space-5:  1.5rem;   /* 24px */
   --space-6:  2rem;     /* 32px */
-  --space-7:  3rem;     /* 48px */
-  --space-8:  4rem;     /* 64px */
-  --space-9:  6rem;     /* 96px */
-  --space-10: 8rem;     /* 128px */
+  --space-7:  2.5rem;   /* 40px */
+  --space-8:  3rem;     /* 48px */
+  --space-9:  4rem;     /* 64px */
 
-  --gutter:      clamp(1.25rem, 4vw, 2.5rem);   /* container inset */
-  --section-gap: clamp(4rem, 9vw, 8rem);        /* between page bands */
-  --block-gap:   var(--space-6);                /* between blocks inside a band */
+  --gutter:      clamp(1rem, 3.5vw, 2rem);      /* container inset */
+  --section-gap: clamp(3.5rem, 7vw, 5.5rem);    /* between page bands */
+  --block-gap:   var(--space-5);                /* between blocks inside a band */
 }
 ```
+
+Density revision (Dec 2026): the top of the scale was compressed so pages carry more content per screen. Bands pad `calc(var(--section-gap) / 2)` on each side, so adjacent bands sit exactly one `--section-gap` apart. No page intro or hero sets a viewport-based `min-height`; their height comes from content.
 
 `--space-2xs` through `--space-4xl` are not carried over. Two names for one value is how a token system starts disagreeing with itself.
 
@@ -611,14 +612,15 @@ Fluid with hard caps. One ramp, referenced by name.
   --step-0:  clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);       /* 16-17 UI, body base */
   --step-1:  clamp(1.125rem, 1.08rem + 0.22vw, 1.25rem);     /* 18-20 case-study prose, lede */
   --step-2:  clamp(1.375rem, 1.3rem + 0.4vw, 1.625rem);      /* 22-26 h3, project titles */
-  --step-3:  clamp(1.75rem, 1.6rem + 0.7vw, 2.25rem);        /* 28-36 h2 */
-  --step-4:  clamp(2.25rem, 1.95rem + 1.4vw, 3rem);          /* 36-48 h1 */
-  --step-5:  clamp(2.75rem, 2.2rem + 2.6vw, 4rem);           /* 44-64 homepage hero only */
+  --step-3:  clamp(1.625rem, 1.5rem + 0.6vw, 2rem);          /* 26-32 h3-scale titles */
+  --step-4:  clamp(1.875rem, 1.7rem + 0.9vw, 2.5rem);        /* 30-40 section headings */
+  --step-5:  clamp(2.25rem, 1.9rem + 1.7vw, 3.25rem);        /* 36-52 page titles */
+  --step-6:  clamp(2.75rem, 1.6rem + 4.4vw, 5rem);           /* 44-80 homepage hero only */
 
   --leading-tight:  1.1;    /* --step-4, --step-5 */
   --leading-snug:   1.25;   /* --step-2, --step-3 */
   --leading-normal: 1.5;    /* UI, cards, lists */
-  --leading-prose:  1.65;   /* body prose */
+  --leading-prose:  1.6;    /* body prose */
 
   --tracking-tight:  -0.02em;  /* display sizes */
   --tracking-normal: 0;
@@ -889,7 +891,7 @@ Performance rules: animate `transform`, `opacity`, `filter`, `clip-path`, and `o
   --container:        1200px;   /* default */
   --container-narrow: 720px;    /* prose, forms, single-column bands */
   --container-wide:   1360px;   /* case-study hero media (.container-wide) */
-  --header-h:         72px;     /* 56px floating pill + 16px inset */
+  --header-h:         64px;     /* 52px floating pill + 8px inset + breathing room */
 }
 ```
 

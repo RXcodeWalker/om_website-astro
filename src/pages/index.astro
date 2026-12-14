@@ -87,10 +87,6 @@ const proof = allAchievements.map((item) =>
           </div>
           {now && <NowCard entry={now} projectHref={relatedProjectHref(now.project, publishedIds)} />}
         </div>
-        <a class="hero__scroll tap-target" href="#experience">
-          <span>Scroll</span>
-          <span class="hero__scroll-line" aria-hidden="true"></span>
-        </a>
       </div>
       {proof.length > 0 && <ProofMarquee items={proof} />}
     </section>
@@ -245,17 +241,14 @@ const proof = allAchievements.map((item) =>
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 1fr auto;
-    min-height: 100vh;
-    min-height: 100svh;
-    padding-top: calc(var(--header-h) + var(--space-8));
+    padding-top: calc(var(--header-h) + var(--space-7));
   }
 
   .hero__inner {
     display: grid;
     align-content: center;
-    gap: var(--space-6);
-    padding-block: var(--space-7);
+    gap: var(--space-5);
+    padding-block: var(--space-4) var(--space-7);
   }
 
   .hero__title {
@@ -279,8 +272,8 @@ const proof = allAchievements.map((item) =>
 
   .hero__row {
     display: grid;
-    gap: var(--space-7);
-    align-items: end;
+    gap: var(--space-6);
+    align-items: start;
   }
 
   .hero__lede {
@@ -294,48 +287,7 @@ const proof = allAchievements.map((item) =>
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-    margin-top: var(--space-6);
-  }
-
-  .hero__scroll {
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    text-decoration: none;
-  }
-
-  .hero__scroll-line {
-    display: block;
-    width: 48px;
-    height: 1px;
-    background: currentColor;
-    transform-origin: left;
-    animation: scroll-cue 2.4s var(--ease-in-out) infinite;
-  }
-
-  @keyframes scroll-cue {
-    0% {
-      transform: scaleX(0);
-      transform-origin: left;
-    }
-    50% {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
-    50.1% {
-      transform: scaleX(1);
-      transform-origin: right;
-    }
-    100% {
-      transform: scaleX(0);
-      transform-origin: right;
-    }
+    margin-top: var(--space-5);
   }
 
   @media (min-width: 1024px) {
@@ -407,7 +359,7 @@ const proof = allAchievements.map((item) =>
   /* ── About preview ────────────────────────────────────────────── */
   .about-preview {
     display: grid;
-    gap: var(--space-7);
+    gap: var(--space-5);
   }
 
   .about-preview__quote {
@@ -454,7 +406,7 @@ const proof = allAchievements.map((item) =>
   }
 
   .home-cta {
-    padding-block: var(--section-gap) 0;
+    padding-block: calc(var(--section-gap) / 2) 0;
   }
 
   .experience-list {
@@ -466,7 +418,7 @@ const proof = allAchievements.map((item) =>
     display: grid;
     gap: var(--space-3);
     justify-items: start;
-    padding: var(--space-6);
+    padding: var(--space-5);
     border-radius: var(--radius-2xl);
   }
 
