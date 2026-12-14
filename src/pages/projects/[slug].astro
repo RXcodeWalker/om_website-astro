@@ -8,6 +8,7 @@ import Gallery from '../../components/primitives/Gallery.astro';
 import Metrics from '../../components/primitives/Metrics.astro';
 import Journey from '../../components/primitives/Journey.astro';
 import SpecSheet from '../../components/primitives/SpecSheet.astro';
+import PipelineWalk from '../../components/patterns/PipelineWalk.astro';
 import { site } from '../../config/site';
 import { nextPublishedProject, publishedProjects } from '../../utils/projects';
 
@@ -31,7 +32,7 @@ const { data } = project;
 const canonical = `${site.url}/projects/${project.id}`;
 const description = data.description ?? data.summary;
 
-const components = { Figure, Gallery, Metrics, Journey, SpecSheet };
+const components = { Figure, Gallery, Metrics, Journey, SpecSheet, PipelineWalk };
 ---
 
 <BaseLayout

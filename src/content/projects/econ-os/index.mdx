@@ -1,11 +1,11 @@
 ---
 title: EconOS
-outcome: Multi-agent economic research with typed contracts and a bounded critic.
+outcome: Seven-stage research with typed claims, a bounded critic, and a template memo.
 summary: >-
-  AgentOS internship (San Francisco, virtual, August 2026). A multi-agent
-  economic research pipeline: specialists emit Pydantic contracts, a bounded
-  critic can reopen a step a fixed number of times, and a template renderer
-  writes the memo so the model cannot freelance the format.
+  Six-week AgentOS internship (San Francisco, virtual, August 2026). EconOS
+  plans the evidence an economic question needs, fetches FRED, web, and ticker
+  data, and renders a claim-finding-observation memo. A rules gate and a bounded
+  critic can reopen the run. The report is a template.
 kicker: AI · Internship
 
 category: ai
@@ -18,9 +18,9 @@ collaborators:
 stack:
   - Python
   - Pydantic
-  - Multi-agent
+  - FRED
+  - AgentHog
   - LLM APIs
-  - Templates
 
 order: 1
 featured: true
@@ -31,50 +31,87 @@ links:
     href: https://github.com/RXcodeWalker/econ-os
     kind: repo
 
+metrics:
+  - label: Stages
+    value: "7"
+    note: Planner through the report. The gate, acquisition, and the renderer are code.
+  - label: Lanes
+    value: "4"
+    note: Macro, markets, policy, and company. They run in parallel and cannot fetch.
+  - label: Tiers
+    value: "3"
+    note: SIMPLE 90s, STANDARD 180s, DEEP 300s. Over budget returns FAILED_BUDGET.
+  - label: Chain
+    value: "3"
+    note: A claim points at a finding, and the finding points at a raw observation.
+
 specs:
   - label: Host
     value: AgentOS · San Francisco, virtual
-  - label: When
-    value: August 2026
-  - label: Constraint
-    value: Reduce ungrounded claims, not add more prose
-  - label: Eval
-    value: Harness in repo
+  - label: Program
+    value: Six weeks · 40 hours · issued 23 Aug 2026
+  - label: Mentor
+    value: Amitabh Das, founder and CEO
+  - label: Certificate
+    value: IV-AOS-2026-0157 · Intravarsity
+  - label: Data
+    value: FRED, web search, ticker fundamentals
+  - label: Trace
+    value: AgentHog span on every stage
 
 description: >-
-  Multi-agent economic research system with Pydantic contracts, a bounded critic
-  loop, and deterministic memo rendering. Built at AgentOS.
+  EconOS at AgentOS: seven-stage economic research with typed contracts, a
+  sufficiency gate, a bounded critic, and template-only memos.
 ---
 
 ## What it is
 
-EconOS is an economic-research assistant that is not allowed to sound more certain than its evidence. The internship brief was hallucination control, not another chatbot.
+EconOS answers an economic question without letting one model own the reply. "How would a 10% tariff on Chinese imports affect the US economy?" is planned, fetched, interpreted, checked, argued, challenged, and only then printed.
 
-The system plans a research question, routes work to specialist agents, validates every claim against a typed contract, lets a critic reopen a step a bounded number of times, then renders the memo from a template. If a number is not in a validated claim object, it cannot appear in the output.
+The internship brief was hallucination control. Each stage has a contract. The planner cannot name a FRED series. Interpreters cannot fetch. The analyst cannot score its own confidence. The critic cannot rewrite the thesis. The memo is a template. A number that is not on a validated claim has no field that can print it.
 
-## Architecture
+## Walk a run
 
-```
-Planner
-  → specialist agents (each emits a Pydantic contract)
-      → schema validation (reject or coerce; never silently pass)
-          → critic (adversarial check; reopen ≤ N times)
-              → deterministic template renderer
-                  → memo
-```
+The panels are the seven stages and the object each one is allowed to emit. Use the stage list, Previous and Next, the arrow keys while the list is focused, or a sideways swipe on the panel. A live tier is 90, 180, or 300 seconds. This page does not call a model.
 
-The interesting part is the critic-reopen bound. Unlimited critique loops stall; a fixed N forces either a repaired claim or an explicit "insufficient evidence" slot in the template. The renderer is not an LLM call. It fills fields. That is the point.
+The switches under the gate do run. They apply the same kind of rule the sufficiency gate does: coverage in, pass or gap out. The thresholds are for this illustrated plan, not the constants in the repo.
 
-## A failure class the critic is for
+<PipelineWalk />
 
-A specialist asserted a macro figure with no source field. Validation failed the contract. The critic refused to let the planner continue. The renderer therefore could not print the figure. That is the intended behaviour: missing provenance is a hard error, not a footnote the model might skip.
+## Evidence lineage
 
-The repo has an eval harness (`python -m app.eval.harness` in `backend`, plus `--live` fixtures). I am not putting a single headline number here until that harness is the source of it. Until then, treat the pipeline as the evidence: typed observations, a sufficiency gate, a critic that can return `NEEDS_REVIEW`, template-only reports.
+A claim in the memo points at a finding. That finding points at a raw observation: source, time, and an id minted at fetch. Observations are immutable. Later stages cite them. They do not get to revise them and cite the revision.
 
-## What was mine
+The failure the critic is there for: a specialist asserts a macro figure and leaves the source empty. Validation fails the contract. The critic will not let the run continue as if the figure existed. The renderer has nothing to print. Missing provenance stops the number.
 
-I designed and implemented EconOS as my AgentOS internship project: evidence-staged agents, the critic, and the deterministic report. The [README](https://github.com/RXcodeWalker/econ-os) is the architecture source of truth. Read that and the code, not this page alone.
+The repo ships an eval harness (`python -m app.eval.harness` in `backend`, and `--live` fixtures). I am not putting a headline rate on this page until that harness is where the number came from. What you can check today is the pipeline: typed observations, a sufficiency gate, a critic that can return `NEEDS_REVIEW`, and template-only reports. The [README](https://github.com/RXcodeWalker/econ-os) is the architecture source of truth.
 
-## Honest limits
+## Budgets
 
-This is not a production Bloomberg terminal. It is an internship system for making multi-agent research harder to lie with. Follow-up work is an eval harness (traceable-claim rate, critic catch rate) and connecting the same discipline to the GST / UPI paper on the [research page](/research).
+The orchestrator enforces `max_llm_calls`, `max_acquisition_loops`, and `max_critic_reopens`. Crossing a cap returns `FAILED_BUDGET`. The run does not end as a memo that quietly stopped.
+
+SIMPLE, STANDARD, and DEEP set the clock and how hard the critic pushes: 90s, 180s, and 300s. A reopen is another pass through acquisition, interpretation, analysis, and critique. It stops at the cap.
+
+One interpreter function, `run_lane_interpreter(lane, ...)`, serves all four lanes. Four copied prompts would have drifted. One parameterized prompt is the smaller surface.
+
+## Tracing
+
+AgentHog records named spans: `agent.planner`, `agent.macro_interpreter`, `agent.contrarian_critic`, and the others. A model call stores provider, model, prompts, completion, tokens, latency, and retry. Plans, findings, the gate result, the analysis bundle, the critique, and the final report are structured events. Tool calls log inputs and outputs. A run of several minutes can be rebuilt from the trace: which model said what, what it cost, how long the stage took, and which observation a claim uses.
+
+The same recorder was on the smaller agents I built first in the internship.
+
+- Day planner, weather and air quality, then a suggestion: [trace](https://app.theagentos.space/share/XjJoHR2qxC8UriJjUaeMrWdwCfjN8go6a3CMAi1P5Dk).
+- That loop rebuilt in LangChain. The framework supplied the loop and hid why the agent stopped: [trace](https://app.theagentos.space/share/v-90YfJ4ji3qgNJ_jgb9a9H8HbQrT-rAAsF4Ne78icA).
+- Fact-checker. Search, fetch, summarize, return a verdict. The Windsurf claim came back false, with article evidence and tool spans in the trace: [trace](https://app.theagentos.space/share/U5ZFPgZCjA7bcko3LJRHSnoIYncIlaesOqNy54cbOTw).
+
+I also read AgentHog against Arize Phoenix, Langfuse, Raindrop, and Judgment Labs. The piece I kept: a trace that cannot say whether a claim is grounded is a log. The contracts are what make the log checkable.
+
+## The internship
+
+Silicon Valley AI Internship, AgentOS, San Francisco, virtual. Six weeks, forty hours, under Amitabh Das, founder and CEO. Certificate IV-AOS-2026-0157, issued 23 August 2026, organized by Intravarsity. It records multi-agent systems plus the evaluation and observability used to watch them.
+
+I designed and implemented EconOS: the evidence stages, the critic, and the deterministic report.
+
+## Limits
+
+Treat this as an internship system for making multi-agent research harder to lie with. A production market terminal is a different product. The follow-ups I actually want are contradiction handling when two lanes disagree, and a check of the rendered memo that does not trust the pipeline that wrote it. The same standard is what the GST and UPI paper on the [research page](/research) has to meet.

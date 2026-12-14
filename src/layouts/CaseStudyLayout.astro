@@ -183,12 +183,12 @@ const statusLabels: Record<typeof data.status, string> = {
 
 <style>
   .case-hero {
-    padding: calc(var(--header-h) + var(--space-8)) 0 var(--space-9);
+    padding: calc(var(--header-h) + var(--space-4)) 0 var(--space-5);
   }
 
   .case-hero__inner {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-3);
     justify-items: start;
   }
 
@@ -225,16 +225,16 @@ const statusLabels: Record<typeof data.status, string> = {
 
   .case-study__title {
     margin: 0;
-    max-width: 16ch;
-    font-size: var(--step-5);
+    max-width: 18ch;
+    font-size: var(--step-4);
     letter-spacing: var(--tracking-display);
   }
 
   .case-study__outcome {
     margin: 0;
-    max-width: 32ch;
+    max-width: 46ch;
     font-family: var(--font-display);
-    font-size: var(--step-2);
+    font-size: var(--step-1);
     line-height: var(--leading-snug);
     color: var(--text-secondary);
   }
@@ -266,7 +266,7 @@ const statusLabels: Record<typeof data.status, string> = {
   .case-hero__media {
     position: relative;
     z-index: 1;
-    margin-top: calc(var(--space-9) * -0.5);
+    margin-top: calc(var(--space-3) * -1);
     perspective: 1600px;
   }
 
@@ -312,7 +312,7 @@ const statusLabels: Record<typeof data.status, string> = {
   }
 
   .case-hero__art {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 2 / 1;
     border-radius: var(--radius-2xl);
     overflow: clip;
     box-shadow: var(--shadow-3);
@@ -321,18 +321,18 @@ const statusLabels: Record<typeof data.status, string> = {
   }
 
   .case-study {
-    padding-block: var(--space-9);
+    padding-block: var(--space-6);
     align-items: start;
   }
 
   .case-study__rail {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-3);
     align-content: start;
     min-width: 0;
-    padding: var(--space-5);
+    padding: var(--space-4);
     border-radius: var(--radius-xl);
-    margin-bottom: var(--space-7);
+    margin-bottom: var(--space-5);
   }
 
   .case-study__rail-main,
@@ -356,7 +356,7 @@ const statusLabels: Record<typeof data.status, string> = {
 
   .case-study__toc a {
     display: block;
-    padding: 6px 0 6px var(--space-3);
+    padding: 3px 0 3px var(--space-3);
     border-left: 2px solid var(--glass-border);
     overflow-wrap: anywhere;
     color: var(--text-secondary);
@@ -406,20 +406,50 @@ const statusLabels: Record<typeof data.status, string> = {
     min-width: 0;
   }
 
+  .case-study__prose :global(.prose) {
+    font-size: var(--step-0);
+    line-height: 1.55;
+  }
+
+  .case-study__prose :global(.prose > * + *) {
+    margin-top: 0.75em;
+  }
+
+  .case-study__prose :global(.prose h2) {
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-2);
+  }
+
+  .case-study__prose :global(.prose h2::before) {
+    margin-bottom: var(--space-1);
+  }
+
+  .case-study__prose :global(.prose h3) {
+    margin-top: var(--space-4);
+  }
+
+  .case-study__prose :global(.prose li + li) {
+    margin-top: 0.3rem;
+  }
+
+  .case-study__prose :global(.prose--dropcap > p:first-of-type::first-letter) {
+    font-size: 3.1em;
+  }
+
   .case-study__footer {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-4);
     min-width: 0;
   }
 
   .next-card {
     position: relative;
     display: grid;
-    gap: var(--space-3);
-    margin-top: var(--space-9);
-    padding: var(--space-7);
-    padding-bottom: calc(var(--space-7) + 56px);
-    border-radius: var(--radius-2xl);
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+    padding: var(--space-5);
+    padding-bottom: calc(var(--space-5) + 44px);
+    border-radius: var(--radius-xl);
     color: inherit;
     text-decoration: none;
     transition: box-shadow var(--dur-base) var(--ease-out);
@@ -431,7 +461,7 @@ const statusLabels: Record<typeof data.status, string> = {
 
   .next-card__title {
     font-family: var(--font-display);
-    font-size: var(--step-4);
+    font-size: var(--step-3);
     line-height: 1.1;
     letter-spacing: var(--tracking-display);
   }
@@ -443,12 +473,12 @@ const statusLabels: Record<typeof data.status, string> = {
 
   .next-card__arrow {
     position: absolute;
-    right: var(--space-6);
-    bottom: var(--space-6);
+    right: var(--space-5);
+    bottom: var(--space-5);
     display: inline-grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
+    width: 44px;
+    height: 44px;
     border-radius: var(--radius-full);
     background: var(--accent);
     color: var(--text-on-accent);

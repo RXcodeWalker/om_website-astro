@@ -1,0 +1,625 @@
+---
+/**
+ * EconOS pipeline walkthrough.
+ * Stages are all in the DOM. JS only hides the inactive ones (html.js),
+ * so the contracts stay readable with scripts off.
+ * The gate is a CSS rule on checkboxes: no model call, no wait.
+ */
+
+const stages = [
+  {
+    id: 'deck-planner',
+    index: '01',
+    name: 'Planner',
+    kind: 'Agent',
+    does: 'Turns the question into evidence needs. If the gate finds a hole, it runs again with a narrower request.',
+    limit: 'The contract forbids naming a FRED series id or choosing a tool. Needs stay abstract.',
+    rows: [
+      ['Question', 'How would a 10% tariff on Chinese imports affect the US economy?'],
+      ['Needs', 'Prices, import volumes, output, market reaction, legal status of the tariff'],
+      ['Absent', 'No series id. No tool name.'],
+    ],
+  },
+  {
+    id: 'deck-acquisition',
+    index: '02',
+    name: 'Acquisition',
+    kind: 'Runtime',
+    does: 'Maps each need onto FRED, web search, or ticker fundamentals. Every hit is stored as an immutable RawObservation with provenance.',
+    limit: 'This stage does not reason. Downstream code is not allowed to edit the observation.',
+    rows: [
+      ['id', 'minted at fetch'],
+      ['need', 'consumer prices'],
+      ['source', 'FRED — series chosen by the mapper, not the planner'],
+      ['provenance', 'retrieved_at, units, source. mutable: no'],
+    ],
+  },
+  {
+    id: 'deck-interpreters',
+    index: '03',
+    name: 'Interpreters',
+    kind: 'Four agents',
+    does: 'Macro, markets, policy, and company read one lane each, in parallel, through one function: run_lane_interpreter. A finding has to cite observation ids.',
+    limit: 'The contract forbids fetching. A lane that wants more data has to go back through the gate.',
+    rows: [
+      ['lane', 'macro'],
+      ['supports', 'observation ids from acquisition'],
+      ['output', 'A finding. Interpretation only.'],
+      ['siblings', 'markets, policy, company — same function, different lane'],
+    ],
+  },
+  {
+    id: 'deck-gate',
+    index: '04',
+    name: 'Sufficiency gate',
+    kind: 'Rules',
+    does: 'Checks coverage by lane and by data family. A miss drafts a follow-up need and loops, inside max_acquisition_loops.',
+    limit: 'No model call. Coverage is a policy. Try the switches under the panel — that rule runs in the page.',
+    rows: [
+      ['input', 'Which required lanes actually have an observation'],
+      ['pass', 'Analyst may start'],
+      ['gap', 'Planner and acquisition run again. Analyst waits.'],
+      ['why rules', 'An LLM here would add cost and a second opinion with nothing to judge'],
+    ],
+  },
+  {
+    id: 'deck-analyst',
+    index: '05',
+    name: 'Analyst',
+    kind: 'Agent',
+    does: 'Writes the thesis, causes, a bull case, a bear case, contradictions, assumptions, and gaps — from findings only.',
+    limit: 'The contract forbids a confidence score. The analyst does not get to grade itself.',
+    rows: [
+      ['thesis', 'Filled from cross-lane findings'],
+      ['also', 'Contradictions, assumptions, information gaps'],
+      ['confidence', 'Field is absent on purpose'],
+    ],
+  },
+  {
+    id: 'deck-critic',
+    index: '06',
+    name: 'Contrarian critic',
+    kind: 'Agent',
+    does: 'A separate call with an adversarial prompt. It sets confidence and can reopen the run: acquire, interpret, analyze, critique again.',
+    limit: 'The contract forbids rewriting the thesis. Reopens stop at max_critic_reopens. It can return NEEDS_REVIEW.',
+    rows: [
+      ['sees', 'The analysis bundle, not a license to author a new one'],
+      ['may set', 'Confidence, and a reopen request'],
+      ['cap', 'max_critic_reopens, then the run ends with an explicit status'],
+    ],
+  },
+  {
+    id: 'deck-report',
+    index: '07',
+    name: 'Report',
+    kind: 'Template',
+    does: 'Fills a markdown memo from claim objects. Each claim points at a finding, and that finding points at an observation.',
+    limit: 'No model call in this step. A figure that is not on a validated claim has no slot that can print it. Unsupported claims are marked.',
+    rows: [
+      ['renders', 'Template fields only'],
+      ['lineage', 'claim → finding → observation'],
+      ['unsupported', 'Marked in the memo, not smoothed into the prose'],
+    ],
+  },
+];
+---
+
+<div class="walk">
+  <section class="deck" data-deck aria-roledescription="slideshow">
+    <div class="deck__bar">
+      <p class="deck__kicker">Recorded walkthrough</p>
+      <p class="deck__count" data-deck-count aria-live="polite">01 / 07 · Planner</p>
+    </div>
+
+    <div class="deck__tabs" role="tablist" aria-label="Pipeline stages">
+      {
+        stages.map((stage, i) => (
+          <a
+            class="deck__tab"
+            role="tab"
+            href={`#${stage.id}`}
+            id={`tab-${stage.id}`}
+            aria-controls={stage.id}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-deck-tab
+          >
+            <span class="deck__tab-index">{stage.index}</span>
+            {stage.name}
+          </a>
+        ))
+      }
+    </div>
+
+    {
+      stages.map((stage, i) => (
+        <article
+          class:list={['deck__slide', i === 0 && 'is-active']}
+          id={stage.id}
+          role="tabpanel"
+          aria-labelledby={`tab-${stage.id}`}
+          data-deck-slide
+          data-deck-name={stage.name}
+        >
+          <div class="deck__body">
+            <p class="deck__kind">{stage.kind}</p>
+            <h3 class="deck__title">{stage.name}</h3>
+            <div class="deck__split">
+              <p><span class="deck__label">Does</span>{stage.does}</p>
+              <p><span class="deck__label">Contract</span>{stage.limit}</p>
+            </div>
+            <dl class="deck__artifact">
+              {stage.rows.map(([label, value]) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </article>
+      ))
+    }
+
+    <div class="deck__controls">
+      <button class="btn btn--secondary btn--sm" type="button" data-deck-prev>Previous</button>
+      <p class="deck__hint">Arrows on the stage list. Swipe the panel.</p>
+      <button class="btn btn--secondary btn--sm" type="button" data-deck-next>Next</button>
+    </div>
+  </section>
+
+  <form class="gate" data-gate>
+    <div class="gate__head">
+      <p class="deck__kicker">Live rule · no model</p>
+      <p class="gate__lead">
+        Sufficiency for this illustrated plan: macro, markets, and policy each need an observation.
+        Company is optional. These switches are the shape of the gate, not the thresholds in the repo.
+      </p>
+    </div>
+    <div class="gate__lanes">
+      <label class="gate__lane">
+        <input type="checkbox" id="lane-macro" checked />
+        <span>Macro</span>
+      </label>
+      <label class="gate__lane">
+        <input type="checkbox" id="lane-markets" checked />
+        <span>Markets</span>
+      </label>
+      <label class="gate__lane">
+        <input type="checkbox" id="lane-policy" />
+        <span>Policy</span>
+      </label>
+      <label class="gate__lane">
+        <input type="checkbox" id="lane-company" />
+        <span>Company · optional</span>
+      </label>
+    </div>
+    <p class="gate__pass">
+      <span class="gate__status">Pass</span>
+      The analyst may start. The gate did not ask a model.
+      <span class="gate__optional">Company was not required on this plan.</span>
+    </p>
+    <div class="gate__gap">
+      <p><span class="gate__status">Gap</span> The analyst does not start. Acquisition would be asked again.</p>
+      <ul class="gate__missing">
+        <li data-miss="macro">Macro has no observation</li>
+        <li data-miss="markets">Markets has no observation</li>
+        <li data-miss="policy">Policy has no observation</li>
+      </ul>
+    </div>
+  </form>
+</div>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const bind = (root: HTMLElement) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-deck-slide]')];
+    const tabs = [...root.querySelectorAll<HTMLAnchorElement>('[data-deck-tab]')];
+    const count = root.querySelector<HTMLElement>('[data-deck-count]');
+    if (slides.length === 0 || tabs.length !== slides.length) return;
+
+    let index = Math.max(
+      0,
+      slides.findIndex((slide) => slide.classList.contains('is-active')),
+    );
+
+    const show = (next: number, focusTab = false, updateHash = false) => {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const on = i === index;
+        slide.classList.toggle('is-active', on);
+        slide.toggleAttribute('inert', !on);
+        slide.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+      });
+      const name = slides[index].dataset.deckName ?? '';
+      if (count) {
+        count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')} · ${name}`;
+      }
+      if (updateHash) {
+        const behavior = reduce ? 'auto' : 'smooth';
+        tabs[index].scrollIntoView({ inline: 'nearest', block: 'nearest', behavior });
+        const hash = `#${slides[index].id}`;
+        if (location.hash !== hash) history.replaceState(null, '', hash);
+      }
+      if (focusTab) tabs[index].focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', (event) => {
+        event.preventDefault();
+        show(i, true, true);
+      });
+    });
+
+    root.querySelector('[data-deck-prev]')?.addEventListener('click', () => show(index - 1, false, true));
+    root.querySelector('[data-deck-next]')?.addEventListener('click', () => show(index + 1, false, true));
+
+    const tablist = root.querySelector<HTMLElement>('[role="tablist"]');
+    tablist?.addEventListener('keydown', (event) => {
+      const key = event.key;
+      if (key === 'ArrowRight' || key === 'ArrowDown') {
+        event.preventDefault();
+        show(index + 1, true, true);
+      } else if (key === 'ArrowLeft' || key === 'ArrowUp') {
+        event.preventDefault();
+        show(index - 1, true, true);
+      } else if (key === 'Home') {
+        event.preventDefault();
+        show(0, true, true);
+      } else if (key === 'End') {
+        event.preventDefault();
+        show(slides.length - 1, true, true);
+      }
+    });
+
+    const panel = root;
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    panel.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('a, button, input, label')) return;
+      startX = event.clientX;
+      startY = event.clientY;
+      tracking = true;
+    });
+    panel.addEventListener('pointerup', (event) => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+      show(dx < 0 ? index + 1 : index - 1, false, true);
+    });
+    panel.addEventListener('pointercancel', () => {
+      tracking = false;
+    });
+
+    const fromHash = slides.findIndex((slide) => `#${slide.id}` === location.hash);
+    show(fromHash >= 0 ? fromHash : index);
+    if (fromHash >= 0) {
+      slides[index].scrollIntoView({ block: 'start' });
+    }
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-deck]').forEach(bind);
+</script>
+
+<style>
+  .walk {
+    display: grid;
+    gap: var(--space-4);
+    margin-block: var(--space-4);
+  }
+
+  .deck,
+  .gate {
+    min-width: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    background: var(--card-bg);
+    box-shadow: var(--glass-highlight), var(--shadow-1);
+  }
+
+  .deck__bar,
+  .deck__controls,
+  .gate__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .deck__kicker,
+  .deck__count,
+  .deck__hint,
+  .deck__kind,
+  .deck__label,
+  .deck__artifact dt,
+  .gate__status {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+  }
+
+  .deck__kicker,
+  .deck__kind,
+  .gate__status {
+    color: var(--accent);
+  }
+
+  .deck__count,
+  .deck__hint,
+  .deck__label,
+  .deck__artifact dt {
+    color: var(--text-muted);
+  }
+
+  .deck__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .deck__tab {
+    flex: 0 1 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 36px;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: var(--step--1);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .deck__tab-index {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-muted);
+  }
+
+  .deck__tab[aria-selected='true'] {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--text-primary);
+  }
+
+  .deck__tab[aria-selected='true'] .deck__tab-index {
+    color: var(--accent);
+  }
+
+  .deck__tab:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .deck__slide {
+    margin-top: var(--space-3);
+  }
+
+  :global(html.js) .deck__slide:not(.is-active) {
+    display: none;
+  }
+
+  .deck__slide .deck__title {
+    margin: var(--space-1) 0 var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .deck__split {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .deck__split p,
+  .gate__lead,
+  .gate__pass,
+  .gate__gap p {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--step-0);
+    line-height: 1.5;
+  }
+
+  .deck__label {
+    display: block;
+    margin-bottom: var(--space-1);
+  }
+
+  .deck__artifact {
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--surface-sunken);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .deck__artifact div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  .deck__artifact dt,
+  .deck__artifact dd {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .deck__artifact dd {
+    color: var(--text-secondary);
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+
+  .deck__controls {
+    margin-top: var(--space-3);
+    align-items: center;
+  }
+
+  .deck__hint {
+    text-transform: none;
+    letter-spacing: 0;
+    text-align: center;
+  }
+
+  .gate__lead {
+    flex: 1 1 100%;
+    color: var(--text-secondary);
+  }
+
+  .gate__lanes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .gate__lane {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+
+  .gate__lane input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .gate__lane:has(input:checked) {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--text-primary);
+  }
+
+  .gate__lane:has(input:focus-visible) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .gate__pass,
+  .gate__gap {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .gate__status {
+    display: inline-block;
+    margin-right: var(--space-2);
+  }
+
+  .gate__optional {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--text-secondary);
+    font-size: var(--step--1);
+  }
+
+  .gate__missing {
+    margin: var(--space-2) 0 0;
+    padding-left: 1.1rem;
+    color: var(--text-secondary);
+    font-size: var(--step--1);
+  }
+
+  .gate__missing li + li {
+    margin-top: var(--space-1);
+  }
+
+  .gate__pass {
+    display: none;
+  }
+
+  .gate:has(#lane-macro:checked):has(#lane-markets:checked):has(#lane-policy:checked) .gate__pass {
+    display: block;
+  }
+
+  .gate:has(#lane-macro:checked):has(#lane-markets:checked):has(#lane-policy:checked) .gate__gap {
+    display: none;
+  }
+
+  .gate:has(#lane-macro:checked) [data-miss='macro'],
+  .gate:has(#lane-markets:checked) [data-miss='markets'],
+  .gate:has(#lane-policy:checked) [data-miss='policy'] {
+    display: none;
+  }
+
+  .gate:has(#lane-company:checked) .gate__optional {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .deck__split {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .deck__slide.is-active .deck__body {
+      animation: deck-in var(--dur-base) var(--ease-out);
+    }
+  }
+
+  @keyframes deck-in {
+    from {
+      transform: translateY(6px);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .deck__tab,
+    .gate__lane {
+      min-height: 44px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .deck,
+    .gate,
+    .deck__tab,
+    .gate__lane,
+    .deck__artifact {
+      border: 1px solid CanvasText;
+    }
+  }
+</style>

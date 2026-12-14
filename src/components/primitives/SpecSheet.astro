@@ -37,19 +37,19 @@ if (!empty) {
 
 <style>
   .spec-sheet {
-    margin: var(--space-6) 0;
+    margin: 0 0 var(--space-5);
     display: grid;
-    gap: var(--space-3);
-    padding: var(--space-5) var(--space-6);
-    border-radius: var(--radius-xl);
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-lg);
   }
 
   .spec-sheet__row {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-1);
+    gap: 0;
     margin: 0;
-    padding-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
     border-bottom: 1px solid var(--glass-border);
   }
 
@@ -60,8 +60,8 @@ if (!empty) {
 
   @media (min-width: 480px) {
     .spec-sheet__row {
-      grid-template-columns: minmax(8ch, 1fr) 2fr;
-      gap: var(--space-4);
+      grid-template-columns: minmax(7.5rem, 0.8fr) 2fr;
+      gap: var(--space-3);
     }
   }
 
