@@ -41,7 +41,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
         fill="${INK}">Beyond The Basics</text>
 
   <text x="80" y="356" font-family="${DISPLAY}" font-size="44"
-        font-style="italic" fill="${MUTED}">Om Jhamvar</text>
+        font-style="normal" fill="${MUTED}">Om Jhamvar</text>
 
   <text x="80" y="428" font-family="${BODY}" font-size="28"
         fill="${MUTED}">Builder. Learner. Thinker.</text>

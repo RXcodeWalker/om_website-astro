@@ -72,10 +72,15 @@ h2 {
   letter-spacing: var(--tracking-tight);
 }
 
+em,
+i {
+  font-style: normal;
+}
+
 h1 em,
 h2 em,
 h3 em {
-  font-style: italic;
+  font-style: normal;
   font-weight: 380;
 }
 

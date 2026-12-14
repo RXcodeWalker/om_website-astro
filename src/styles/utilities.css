@@ -160,7 +160,7 @@
 }
 
 .accent-text {
-  font-style: italic;
+  font-style: normal;
   background: linear-gradient(100deg, var(--accent) 15%, var(--highlight) 85%);
   -webkit-background-clip: text;
   background-clip: text;
