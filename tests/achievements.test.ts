@@ -38,6 +38,7 @@ describe('achievement inventory', () => {
     expect(yamlIds).toEqual([
       'agentos-2026',
       'igcse-2026',
+      'igcse-french-india',
       'delf-b1-2025',
       'immerse-essay-2025',
       'space-apps-2026',

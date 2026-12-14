@@ -26,6 +26,17 @@
     Mathematics, Physics, and French — the exam French Coach is built around.
   highlight: true
 
+- id: igcse-french-india
+  title: Top in India, IGCSE French
+  issuer: Cambridge Assessment International Education
+  date: 2025-11-01
+  domain: academics
+  credential: India topper
+  significance: >-
+    Highest mark in India for Cambridge IGCSE French in the October/November
+    examination series.
+  highlight: true
+
 - id: delf-b1-2025
   title: DELF B1
   issuer: France Éducation international
@@ -100,18 +111,23 @@
   domain: music
   credential: High Distinction
   significance: >-
-    Pre-diploma standard, reached after roughly five years of graded examinations,
-    including a solo performance programme at annual concerts.
+    Pre-diploma standard, reached after roughly five years of graded examinations.
+    Performed four times in concert, in a trio and as a soloist.
   highlight: true
 
 - id: cubing
-  title: Speedcubing competitions
-  issuer: Organised cubing competition
-  date: 2024-12-01
+  title: Speedcubing
+  issuer: World Cube Association
+  date: 2023-02-25
   domain: sport
+  credential: 10 puzzles
   significance: >-
-    Competed in cubing events. No public WCA profile is linked yet; this is a
-    verifiable hobby, not a technical spike.
+    Solves ten different cubes. Official 3x3x3 record is from Saraswati Open
+    2023: 25.13 single and 31.24 average (WCA ID 2023JHAM01).
+  evidence:
+    - label: WCA profile
+      href: https://www.worldcubeassociation.org/persons/2023JHAM01
+      kind: profile
 
 - id: akanksha-tutoring
   title: Volunteer tutoring
@@ -124,11 +140,19 @@
     research credential.
 
 - id: bribooks-2022
-  title: Two books (Grade 7)
+  title: Two published books
   issuer: Bribooks
   date: 2022-06-01
   domain: earlier
+  credential: Grade 7
   significance: >-
     Two short books published through Bribooks, a guided platform for young
-    writers. Kept here as an early writing record, not as a professional
-    publication.
+    writers: A Chaotic Deep Sea Expedition and Trick or Treat Made Me Famous.
+    Kept here as an early writing record, not as a professional publication.
+  evidence:
+    - label: A Chaotic Deep Sea Expedition
+      href: https://www.bribooks.com/bookstore/a-chaotic-deep-sea-expedition/
+      kind: profile
+    - label: Trick or Treat Made Me Famous
+      href: https://www.bribooks.com/bookstore/trick-or-treat-made-me-famous/
+      kind: profile
